@@ -1,0 +1,1937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LooKey phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="lookey.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="dc-root {{theme}} {{switchCls}}" style="width: 402px; height: 856px; box-sizing: border-box; padding: 6px; border-radius: 50px; background: var(--bezel); box-shadow: 0 0 0 1px var(--line); font-family: Inter, system-ui, sans-serif; color: var(--ink)">
+<div style="position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column">
+
+<div aria-hidden="true" style="height: 48px; flex: none; display: flex; justify-content: center; background: var(--bg)"><span style="margin-top: 11px; width: 120px; height: 34px; border-radius: 17px; background: oklch(0% 0 0)"></span></div>
+<header style="height: 56px; flex: none; box-sizing: border-box; padding: 6px 10px 6px 16px; display: flex; align-items: center; gap: 10px; background: var(--bg); border-bottom: 1px solid var(--line)">
+<div class="applogo" style="width: 34px; height: 34px; border-radius: 10px; background: #10B981; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z" fill="currentColor" stroke="none"></path><path d="M12 5.4l1.05 3.25L16.3 9.8l-3.25 1.05L12 14.1l-1.05-3.25L7.7 9.8l3.25-1.15z" fill="#10B981" stroke="none"></path></svg></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{brand}}</div>
+<div style="font-size: 11.5px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{tagline}}</div>
+</div>
+<button class="ibtn" aria-label="{{themeLabel}}" title="{{themeLabel}}" onClick="{{toggleNight}}"><span class="swap-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{moonCls}}"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{sunCls}}"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span></button>
+</header>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="height: 52px; flex: none; box-sizing: border-box; padding: 4px 16px 4px; background: var(--bg)">
+<button onClick="{{openSearch}}" style="width: 100%; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--lineStrong); background: var(--card); color: var(--muted); font-size: 14.5px; font-weight: 500; cursor: pointer; text-align: left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Search stores, rest areas, coffee…</span></button>
+</div>
+<div class="noscroll hscroll" ref="{{hsRef}}" onPointerDown="{{hsDown}}" onPointerMove="{{hsMove}}" onPointerUp="{{hsUp}}" onPointerCancel="{{hsUp}}" role="group" aria-label="Filters" style="height: 48px; flex: none; box-sizing: border-box; padding: 4px 16px 4px; display: flex; gap: 8px; overflow-x: auto; background: var(--bg)">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button class="chip {{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button>
+</sc-for>
+<span aria-hidden="true" style="flex: none; width: 24px"></span>
+</div>
+<div class="mapvp" ref="{{mapRef}}" onPointerDown="{{mapDown}}" onPointerMove="{{mapMove}}" onPointerUp="{{mapUp}}" onPointerCancel="{{mapUp}}" onDoubleClick="{{mapDbl}}" style="position: relative; height: 556px; flex: none; overflow: hidden; background: var(--land)">
+
+<sc-if value="{{zVenue}}" hint-placeholder-val="{{ false }}">
+<div class="layer {{zoomAnim}}">
+<div class="zoomable" ref="{{zoomRef}}" style="position: absolute; inset: 0; transform-origin: 0 0">
+<svg width="390" height="648" viewBox="0 0 390 648" aria-hidden="true" style="position: absolute; inset: 0">
+<rect width="390" height="648" style="fill: var(--land)"></rect>
+<path d="M0 560 C 60 545, 90 590, 150 578 S 236 600, 250 610" style="fill: none; stroke: var(--water); stroke-width: 7"></path>
+<rect x="0" y="34" width="390" height="30" style="fill: var(--road); stroke: var(--roadEdge)"></rect>
+<rect x="340" y="64" width="16" height="584" style="fill: var(--road); stroke: var(--roadEdge)"></rect>
+<rect x="0" y="528" width="340" height="14" style="fill: var(--road); stroke: var(--roadEdge)"></rect>
+<rect x="20" y="92" width="304" height="420" rx="20" style="fill: var(--block)"></rect>
+<rect x="44" y="138" width="262" height="326" rx="22" style="fill: var(--card); stroke: var(--line)"></rect>
+<path d="M120 214 L200 312 L266 206 M200 312 L260 414 M200 312 L96 384" style="fill: none; stroke: var(--soft); stroke-width: 24; stroke-linecap: round"></path>
+<rect x="56" y="150" width="100" height="94" rx="12" style="fill: var(--anchor); stroke: var(--line)"></rect>
+<rect x="238" y="150" width="56" height="74" rx="12" style="fill: var(--anchor); stroke: var(--line)"></rect>
+<rect x="226" y="418" width="68" height="38" rx="10" style="fill: var(--anchor); stroke: var(--line)"></rect>
+<rect x="56" y="352" width="64" height="64" rx="12" style="fill: var(--anchor); stroke: var(--line)"></rect>
+<circle cx="200" cy="312" r="24" style="fill: var(--soft); stroke: var(--line)"></circle>
+<text x="66" y="170" style="fill: var(--muted); font: 600 10px Inter, sans-serif; letter-spacing: 1.2px">HARLOW</text>
+<text x="266" y="216" text-anchor="middle" style="fill: var(--muted); font: 600 9px Inter, sans-serif; letter-spacing: 0.8px">NORTHGATE</text>
+<text x="260" y="441" text-anchor="middle" style="fill: var(--muted); font: 600 9.5px Inter, sans-serif; letter-spacing: 1px">SUMMIT</text>
+<text x="182" y="124" text-anchor="middle" style="fill: var(--muted); font: 600 10px Inter, sans-serif; letter-spacing: 1.4px">MAPLE RIDGE MALL · LEVEL {{level}}</text>
+<text x="52" y="500" style="fill: var(--muted); font: 500 9px Inter, sans-serif">Store layout approximate</text>
+<text x="170" y="538" text-anchor="middle" style="fill: var(--muted); font: 500 10px Inter, sans-serif">Civic Pkwy</text>
+<text x="348" y="300" text-anchor="middle" transform="rotate(-90 348 300)" style="fill: var(--muted); font: 500 10px Inter, sans-serif">Maple Ridge Pkwy</text>
+<sc-if value="{{isL1}}" hint-placeholder-val="{{ true }}">
+<rect x="118" y="318" width="54" height="28" rx="6" style="fill: var(--anchor); stroke: var(--lineStrong)"></rect>
+<text x="145" y="336" text-anchor="middle" style="fill: var(--ink); font: 600 10px Inter, sans-serif">Pixel &amp; Co.</text>
+<circle cx="266" cy="372" r="13" style="fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3"></circle>
+<text x="266" y="398" text-anchor="middle" style="fill: var(--muted); font: 500 8.5px Inter, sans-serif">Former</text>
+<text x="266" y="408" text-anchor="middle" style="fill: var(--muted); font: 500 8.5px Inter, sans-serif">playground</text>
+<rect x="176" y="420" width="44" height="22" rx="6" style="fill: var(--anchor); stroke: var(--lineStrong)"></rect>
+<text x="198" y="434" text-anchor="middle" style="fill: var(--ink); font: 600 8.5px Inter, sans-serif">Toybox</text>
+<path d="M176 298 L192 328 L204 350" style="fill: none; stroke: var(--co); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round"></path>
+</sc-if>
+<sc-if value="{{isL2}}" hint-placeholder-val="{{ false }}">
+<rect x="186" y="208" width="46" height="24" rx="6" style="fill: var(--anchor); stroke: var(--lineStrong)"></rect>
+<text x="209" y="224" text-anchor="middle" style="fill: var(--ink); font: 600 9.5px Inter, sans-serif">Juniper</text>
+</sc-if>
+</svg>
+<sc-if value="{{isL1}}" hint-placeholder-val="{{ true }}"><div class="me {{meCls}}" style="left: 176px; top: 298px" aria-hidden="true"></div></sc-if>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="2">
+<button class="pin pin-{{p.status}} {{p.selCls}}" style="left: {{p.x}}px; top: {{p.y}}px" aria-label="{{p.aria}}" onClick="{{p.open}}"><sc-if value="{{p.isAlert}}" hint-placeholder-val="{{ false }}"><span class="pulse" aria-hidden="true"></span></sc-if>{{p.score}}</button>
+</sc-for>
+<sc-for list="{{labels}}" as="l" hint-placeholder-count="2">
+<div class="maplabel" style="left: {{l.left}}px; top: {{l.top}}px">
+<div style="font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--ink)">{{l.name}}</div>
+<div class="{{l.lineCls}}" style="font-size: 11px; font-weight: 500; line-height: 1.3">{{l.line}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{zCorr}}" hint-placeholder-val="{{ true }}">
+<div class="layer {{zoomAnim}}">
+<div class="zoomable" ref="{{zoomRef}}" style="position: absolute; inset: 0; transform-origin: 0 0">
+<svg width="390" height="648" viewBox="0 0 390 648" aria-hidden="true" style="position: absolute; inset: 0">
+<rect width="390" height="648" style="fill: var(--land)"></rect>
+<rect x="184" y="0" width="30" height="648" style="fill: var(--soft)"></rect>
+<path d="M184 0 V648 M214 0 V648" style="stroke: var(--lineStrong); stroke-width: 1.5; stroke-dasharray: 4 5"></path>
+<path d="M24 0 C 16 120, 36 220, 22 330 S 30 520, 16 648" style="fill: none; stroke: var(--water); stroke-width: 16"></path>
+<rect x="256" y="356" width="64" height="44" rx="9" style="fill: var(--block)"></rect>
+<path d="M36 228 H178 M214 290 H390 M288 350 V648" style="fill: none; stroke: var(--roadEdge); stroke-width: 7"></path>
+<path d="M36 228 H178 M214 290 H390 M288 350 V648" style="fill: none; stroke: var(--road); stroke-width: 5"></path>
+<path d="M64 0 C 70 160, 60 300, 72 420 S 66 560, 70 648 M300 0 C 298 120, 306 240, 300 338 M0 342 C 60 340, 100 330, 184 330 M214 330 C 260 330, 300 350, 390 340" style="fill: none; stroke: var(--roadEdge); stroke-width: 12"></path>
+<path d="M64 0 C 70 160, 60 300, 72 420 S 66 560, 70 648 M300 0 C 298 120, 306 240, 300 338 M0 342 C 60 340, 100 330, 184 330 M214 330 C 260 330, 300 350, 390 340" style="fill: none; stroke: var(--road); stroke-width: 9"></path>
+<path d="M184 330 H214" style="fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 4"></path>
+<text x="128" y="176" text-anchor="middle" style="fill: var(--muted); font: 600 10px Inter, sans-serif; letter-spacing: 1.6px">RIVER BLUFFS</text>
+<text x="160" y="362" text-anchor="middle" style="fill: var(--muted); font: 600 9px Inter, sans-serif; letter-spacing: 1.2px">FAIRVIEW</text>
+<text x="300" y="450" text-anchor="middle" style="fill: var(--muted); font: 600 10px Inter, sans-serif; letter-spacing: 1.6px">WESTBROOK</text>
+<text x="222" y="282" style="fill: var(--muted); font: 500 10px Inter, sans-serif">Civic Pkwy</text>
+<text x="98" y="244" style="fill: var(--muted); font: 500 10px Inter, sans-serif">W Broadway</text>
+<text x="199" y="440" text-anchor="middle" transform="rotate(-90 199 440)" style="fill: var(--muted); font: 600 9.5px Inter, sans-serif; letter-spacing: 1.4px">≈ 110 MI ON I-80</text>
+<rect x="56" y="122" width="24" height="17" rx="5" style="fill: var(--ink)"></rect>
+<text x="68" y="134.5" text-anchor="middle" style="fill: var(--bg); font: 700 10px Inter, sans-serif">29</text>
+<rect x="187" y="321" width="24" height="17" rx="5" style="fill: var(--ink)"></rect>
+<text x="199" y="333.5" text-anchor="middle" style="fill: var(--bg); font: 700 10px Inter, sans-serif">80</text>
+<rect x="288" y="112" width="24" height="17" rx="5" style="fill: var(--ink)"></rect>
+<text x="300" y="124.5" text-anchor="middle" style="fill: var(--bg); font: 700 10px Inter, sans-serif">35</text>
+<sc-if value="{{routeOn}}" hint-placeholder-val="{{ false }}">
+<path d="M0 342 C 60 340, 100 330, 184 330 L214 330 C 260 330, 300 350, 390 340" style="fill: none; stroke: var(--co); stroke-width: 5; stroke-linecap: round"></path>
+<path d="M64 0 C 70 160, 60 300, 66 338" style="fill: none; stroke: var(--co); stroke-width: 3; stroke-dasharray: 6 5; stroke-linecap: round"></path>
+</sc-if>
+</svg>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="6">
+<button class="pin pin-{{p.status}} {{p.selCls}}" style="left: {{p.x}}px; top: {{p.y}}px" aria-label="{{p.aria}}" onClick="{{p.open}}"><sc-if value="{{p.isAlert}}" hint-placeholder-val="{{ false }}"><span class="pulse" aria-hidden="true"></span></sc-if>{{p.score}}</button>
+</sc-for>
+<sc-for list="{{labels}}" as="l" hint-placeholder-count="0">
+<div class="maplabel" style="left: {{l.left}}px; top: {{l.top}}px">
+<div style="font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--ink)">{{l.name}}</div>
+<div class="{{l.lineCls}}" style="font-size: 11px; font-weight: 500; line-height: 1.3">{{l.line}}</div>
+</div>
+</sc-for>
+<sc-if value="{{showCluster}}" hint-placeholder-val="{{ true }}">
+<button class="cluster" style="left: 288px; top: 378px" aria-label="{{clusterAria}}" onClick="{{clusterTap}}">{{clusterCount}}<sc-if value="{{clusterAlert}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -3px; right: -3px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; background: var(--am); border: 2px solid var(--pinEdge)"></span></sc-if></button>
+<div class="clabel" style="position: absolute; left: 238px; top: 410px; width: 100px; text-align: center; font-size: 11px; font-weight: 600; color: var(--ink); pointer-events: none">Maple Ridge<br>Mall</div>
+</sc-if>
+<div class="me {{meCls}}" style="left: 334px; top: 392px" aria-hidden="true"></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{zUS}}" hint-placeholder-val="{{ false }}">
+<div class="layer {{zoomAnim}}">
+<svg width="390" height="648" viewBox="0 0 390 648" aria-hidden="true" style="position: absolute; inset: 0">
+<defs><pattern id="dcDots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" style="fill: var(--muted); fill-opacity: 0.55"></circle></pattern></defs>
+<rect width="390" height="648" style="fill: var(--land)"></rect>
+<path d="M16.8 158.5 L27.3 153.8 L198.4 153.8 L218.1 156.9 L233.5 161.5 L242.7 164.6 L263.6 173.1 L270.4 177.7 L277.2 200.0 L272.9 207.7 L275.3 210.0 L298.1 201.5 L311.6 195.4 L322.7 186.1 L344.2 184.6 L353.5 171.5 L358.4 166.1 L367.0 168.5 L371.9 186.1 L352.2 195.4 L349.8 203.1 L353.5 209.2 L341.8 213.1 L328.9 218.4 L323.3 231.5 L316.5 246.9 L319.6 260.0 L304.9 270.0 L292.5 279.2 L283.3 294.6 L291.9 324.6 L289.5 336.9 L280.9 329.9 L274.7 316.1 L265.5 300.0 L251.9 296.9 L232.9 298.4 L234.1 307.6 L224.2 304.6 L207.0 302.3 L200.9 305.3 L186.1 318.4 L184.9 331.5 L171.9 319.2 L160.2 301.5 L150.4 307.6 L141.2 303.0 L128.8 286.1 L118.4 290.0 L100.5 290.0 L77.8 280.7 L63.6 280.7 L55.6 269.2 L42.1 264.6 L30.4 240.7 L22.4 224.6 L19.9 208.4 L21.2 175.4 Z" style="fill: url(#dcDots); stroke: var(--line); stroke-width: 1"></path>
+<path d="M245.8 210.0 L251.9 206.9 L253.8 195.4 L252.5 185.4 L258.1 178.5 L255.0 177.7 L245.2 185.4 L243.3 200.0 Z" style="fill: var(--land)"></path>
+<path d="M189.8 196.1 L223.0 196.1 L223.6 202.3 L226.7 204.6 L229.2 209.2 L224.2 213.8 L221.8 220.0 L194.7 218.4 L193.5 211.5 L191.0 203.8 Z" style="fill: var(--co); fill-opacity: 0.85"></path>
+<path d="M31.0 240.0 L47.0 226.9 L95.6 217.7 L139.3 214.6 L194.1 213.4 L208.2 210.8 L245.2 210.8 L281.5 212.3 L328.9 217.7" style="fill: none; stroke: var(--co); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round"></path>
+<path d="M236.5 188 V203" style="stroke: var(--ink); stroke-width: 1.5"></path>
+<circle cx="236.5" cy="203.1" r="3.5" style="fill: var(--ink); stroke: var(--pinEdge); stroke-width: 1.5"></circle>
+<path d="M327 190 V204.6" style="stroke: var(--ink); stroke-width: 1.5"></path>
+<circle cx="327" cy="204.6" r="3.5" style="fill: var(--ink); stroke: var(--pinEdge); stroke-width: 1.5"></circle>
+</svg>
+<div style="position: absolute; left: 16px; top: 66px">
+<div style="font-size: 18px; font-weight: 700; letter-spacing: -0.01em">Continental U.S. Overview</div>
+<div style="margin-top: 2px; font-size: 13px; color: var(--muted)">Verified restrooms by region · I-80 pilot in blue</div>
+</div>
+<div style="position: absolute; left: 194px; top: 146px; width: 86px; box-sizing: border-box; padding: 6px 8px; border-radius: 12px; background: var(--ink); color: var(--bg); text-align: center">
+<div style="font-size: 14px; font-weight: 700; line-height: 1.2">14,200+</div>
+<div style="font-size: 11px; line-height: 1.2">Midwest</div>
+</div>
+<div style="position: absolute; left: 284px; top: 148px; width: 86px; box-sizing: border-box; padding: 6px 8px; border-radius: 12px; background: var(--ink); color: var(--bg); text-align: center">
+<div style="font-size: 14px; font-weight: 700; line-height: 1.2">28,500+</div>
+<div style="font-size: 11px; line-height: 1.2">Northeast</div>
+</div>
+<div style="position: absolute; left: 164px; top: 226px; height: 22px; box-sizing: border-box; padding: 0 8px; border-radius: 11px; background: var(--co); color: var(--onCo); font-size: 11px; font-weight: 600; line-height: 22px; white-space: nowrap">Iowa pilot</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 350px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: var(--card2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12.5px; color: var(--muted)">Restrooms tracked in live regions</div>
+<div style="font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">42,700+</div>
+<div style="display: flex; gap: 16px; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: var(--ink)"></span>Midwest 14,200+</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: var(--ink)"></span>Northeast 28,500+</span>
+</div>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; box-sizing: border-box; padding: 10px 10px 10px 16px; border-radius: 20px; background: var(--card2); border: 1px solid var(--line); display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow)">
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Pilot corridor</div>
+<div style="margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.3">I-80 · Des Moines to River Bluffs</div>
+</div>
+<button class="btn btn-primary" style="width: auto; height: 44px; padding: 0 16px; font-size: 14px; border-radius: 10px; flex: none" onClick="{{zoomCorr}}">Zoom to Iowa</button>
+</div>
+</div>
+</sc-if>
+
+<div role="group" aria-label="Map zoom" style="position: absolute; top: 12px; left: 12px; display: flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--card2); border: 1px solid var(--line); z-index: 5">
+<button class="seg zseg {{zVenueCls}}" style="flex: none" onClick="{{zoomVenue}}">Maple Ridge</button>
+<button class="seg zseg {{zCorrCls}}" style="flex: none" onClick="{{zoomCorr}}">Iowa I-80</button>
+<button class="seg zseg {{zUSCls}}" style="flex: none" onClick="{{zoomUS}}">U.S.</button>
+</div>
+
+<sc-if value="{{showLegend}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 66px; left: 12px; height: 30px; box-sizing: border-box; padding: 0 10px; border-radius: 15px; background: var(--card2); border: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-size: 11.5px; font-weight: 500; color: var(--ink); z-index: 5">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 5px; background: var(--em)"></span>Verified Clean</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 5px; background: var(--am)"></span>Needs attention</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; box-sizing: border-box; border-radius: 5px; border: 2px solid var(--community)"></span>Community</span>
+</div>
+</sc-if>
+
+<div role="group" aria-label="Zoom" style="position: absolute; right: 12px; top: {{zctlTop}}px; display: flex; flex-direction: column; gap: 8px; z-index: 5">
+<div style="display: flex; flex-direction: column; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow)">
+<button class="zbtn" aria-label="Zoom in" title="Zoom in" onClick="{{zoomIn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<span aria-hidden="true" style="height: 1px; background: var(--line)"></span>
+<button class="zbtn" aria-label="Zoom out" title="Zoom out" onClick="{{zoomOut}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+</div>
+<button class="zbtn" aria-label="Show my location" title="Show my location" onClick="{{recenter}}" style="border-radius: 12px; background: var(--card2); border: 1px solid var(--line); box-shadow: var(--shadow)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button>
+</div>
+
+<sc-if value="{{zVenue}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Floor" style="position: absolute; right: 12px; top: 218px; display: flex; flex-direction: column; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow); z-index: 5">
+<button class="zbtn lvl {{lvl2Cls}}" aria-pressed="{{lvl2P}}" aria-label="Level 2" title="Level 2" onClick="{{lvl2}}">2</button>
+<span aria-hidden="true" style="height: 1px; background: var(--line)"></span>
+<button class="zbtn lvl {{lvl1Cls}}" aria-pressed="{{lvl1P}}" aria-label="Level 1" title="Level 1" onClick="{{lvl1}}">1</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showRouteBanner}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="position: absolute; top: 66px; left: 12px; right: 68px; min-height: 36px; box-sizing: border-box; padding: 8px 12px; border-radius: 12px; background: var(--co); color: var(--onCo); display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.3; z-index: 5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 11 21 3l-8 18-2-8-8-2z"></path></svg>{{routeText}}</div>
+</sc-if>
+
+<sc-if value="{{showCar}}" hint-placeholder-val="{{ true }}">
+<div class="car-view" role="region" aria-label="Nearby restrooms. Drag sideways to browse." onPointerDown="{{carDown}}" onPointerMove="{{carMove}}" onPointerUp="{{carUp}}" onPointerCancel="{{carUp}}">
+<div class="car-track" ref="{{trackRef}}">
+<sc-for list="{{cards}}" as="cd" hint-placeholder-count="3">
+<div class="car-card">
+<div class="badge badge-{{cd.status}}">{{cd.score}}</div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap">{{cd.kicker}}</div>
+<div style="margin-top: 1px; font-size: 14.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cd.name}}</div>
+<div class="t-{{cd.status}}" style="font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cd.line}}</div>
+<div class="{{cd.busyCls}}" style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>{{cd.busy}}</div>
+</div>
+<button class="btn btn-primary" style="width: auto; height: 44px; padding: 0 14px; font-size: 13.5px; border-radius: 10px; flex: none" onClick="{{cd.open}}">View</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{isScanCam}}" hint-placeholder-val="{{ false }}">
+<div class="cam {{flashCls}}" role="region" aria-label="Simulated camera scanning the stall QR code" style="position: relative; height: 656px; flex: none; overflow: hidden; background: oklch(16% 0.01 250)">
+<svg class="cam-feed" width="430" height="744" viewBox="0 0 430 744" aria-hidden="true" style="position: absolute; left: -20px; top: -44px">
+<rect width="430" height="744" style="fill: oklch(36% 0.012 250)"></rect>
+<path d="M0 74H430M0 128H430M0 182H430M0 236H430M0 290H430M0 344H430M0 398H430M0 452H430M0 506H430M0 560H430M0 614H430M0 668H430M0 722H430M20 0V744M74 0V744M128 0V744M182 0V744M236 0V744M290 0V744M344 0V744M398 0V744" style="stroke: oklch(30% 0.01 250); stroke-width: 2"></path>
+<rect x="0" y="0" width="44" height="744" style="fill: oklch(27% 0.014 250)"></rect>
+<rect x="390" y="0" width="40" height="744" style="fill: oklch(27% 0.014 250)"></rect>
+<rect x="296" y="560" width="52" height="16" rx="8" style="fill: oklch(55% 0.01 250)"></rect>
+<g transform="rotate(-4 215 344)">
+<rect x="137" y="244" width="156" height="200" rx="14" style="fill: oklch(98% 0 0)"></rect>
+<g transform="translate(155 262) scale(5.714)"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM20 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM0 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1z" style="fill: oklch(20.8% 0.040 265.8)"></path></g>
+<text x="215" y="404" text-anchor="middle" style="fill: oklch(20.8% 0.040 265.8); font: 700 12px Inter, sans-serif">Scan to rate this stall</text>
+<text x="215" y="424" text-anchor="middle" style="fill: oklch(44.6% 0.037 257.3); font: 600 9.5px Inter, sans-serif; letter-spacing: 1.4px">LOOKEY · {{spotUpper}}</text>
+</g>
+</svg>
+<div class="cam-dim" style="left: 0; top: 0; width: 390px; height: 182px"></div>
+<div class="cam-dim" style="left: 0; top: 418px; width: 390px; height: 238px"></div>
+<div class="cam-dim" style="left: 0; top: 182px; width: 77px; height: 236px"></div>
+<div class="cam-dim" style="left: 313px; top: 182px; width: 77px; height: 236px"></div>
+<div class="vf {{vfCls}}" style="position: absolute; left: 77px; top: 182px; width: 236px; height: 236px">
+<span class="vf-c vf-tl"></span><span class="vf-c vf-tr"></span><span class="vf-c vf-bl"></span><span class="vf-c vf-br"></span>
+<sc-if value="{{scanning}}" hint-placeholder-val="{{ true }}"><span class="scanline"></span></sc-if>
+</div>
+<div style="position: absolute; left: 14px; right: 14px; top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<button class="cam-btn" aria-label="Close camera" onClick="{{goMap}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+<span style="padding: 8px 14px; border-radius: 16px; background: oklch(0% 0 0 / 0.45); color: oklch(100% 0 0); font-size: 14px; font-weight: 600">Scan the stall QR</span>
+<button class="cam-btn" role="switch" aria-checked="{{flashAria}}" aria-label="Flashlight" onClick="{{toggleFlash}}"><span class="swap-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{zapCls}}"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{zapOffCls}}"><path d="M13 2 9.5 6.7M7.3 9.6 4 14h7l-1 8 4.2-5.6M16.1 13.1 19 10h-7"></path><path d="M3 3l18 18"></path></svg></span></button>
+</div>
+<sc-if value="{{scanning}}" hint-placeholder-val="{{ true }}">
+<div class="pop" role="status" style="position: absolute; left: 0; right: 0; top: 438px; display: flex; justify-content: center"><span style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 16px; background: oklch(0% 0 0 / 0.55); color: oklch(100% 0 0); font-size: 13.5px; font-weight: 600"><span class="live" style="width: 8px; height: 8px; border-radius: 4px; background: var(--em)"></span>Looking for a QR code…</span></div>
+</sc-if>
+<sc-if value="{{isFound}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="status" style="position: absolute; left: 0; right: 0; top: 438px; display: flex; justify-content: center"><span style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 16px; background: var(--em); color: var(--pinInk); font-size: 13.5px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>QR found · {{scan.short}} · Stall 07</span></div>
+</sc-if>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 36px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<span style="font-size: 15px; font-weight: 600; color: oklch(100% 0 0)">Hold steady. It scans on its own.</span>
+<span style="font-size: 12px; color: oklch(100% 0 0 / 0.75)">Simulated camera for the demo · no app download</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isScanForm}}" hint-placeholder-val="{{ false }}">
+<div class="noscroll pop" style="height: 656px; flex: none; overflow-y: auto; box-sizing: border-box; padding: 14px 16px 150px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 8px; height: 36px; flex: none; box-sizing: border-box; padding: 0 7px 0 12px; border-radius: 18px; background: var(--soft); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted)">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">lookey.demo/s/{{scanSlug}}</span>
+<span class="pill pill-verified" style="min-height: 22px; padding: 0 8px; border-radius: 11px; font-size: 11px">No app needed</span>
+</div>
+<div style="padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Scanned at {{scanSpot}} · {{spotWhere}}</div>
+<div style="margin-top: 2px; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em">{{scan.name}}</div>
+<div style="margin-top: 2px; font-size: 13px; color: var(--muted)">{{scan.area}}</div>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted)">Simulate a different restroom
+<select class="selbox" value="{{scanId}}" onChange="{{onScanChange}}">
+<sc-for list="{{scanOptions}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+</select>
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: var(--muted)">Simulate which QR you scanned</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{spotOpts}}" as="sp" hint-placeholder-count="4"><button class="tag {{sp.cls}}" style="height: 36px; padding: 0 12px; font-size: 13px" aria-pressed="{{sp.pressed}}" onClick="{{sp.pick}}">{{sp.label}}</button></sc-for>
+</div>
+</div>
+</div>
+<div style="padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+<div>
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em">How's this restroom right now?</h2>
+<div style="margin-top: 2px; font-size: 13px; color: var(--muted)">1-tap cleanliness pulse · anonymous</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button class="rate {{rateSpot}}" aria-pressed="{{rateSpotP}}" onClick="{{rateSpotless}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>Spotless</button>
+<button class="rate {{rateOk}}" aria-pressed="{{rateOkP}}" onClick="{{rateOkay}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 15h8M9 9.5h.01M15 9.5h.01"></path></svg>Okay</button>
+<button class="rate {{rateDirty}}" aria-pressed="{{rateDirtyP}}" onClick="{{rateDirtyFn}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg>Dirty</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tagItems}}" as="tg" hint-placeholder-count="3">
+<button class="tag {{tg.cls}}" aria-pressed="{{tg.pressed}}" onClick="{{tg.toggle}}">{{tg.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{notRated}}" hint-placeholder-val="{{ true }}">
+<button class="btn btn-primary" disabled="{{noRating}}" onClick="{{submitRating}}">Send rating</button>
+</sc-if>
+<sc-if value="{{ratingSent}}" hint-placeholder-val="{{ false }}">
+<div class="pop pill pill-verified" style="min-height: 48px; padding: 10px 14px; border-radius: 12px; font-size: 13.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg><span>Thanks. Your “{{ratingLabel}}” rating is live on the map, marked Verified on site.</span></div>
+</sc-if>
+</div>
+<div style="padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+<div>
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em">Something wrong at {{scanSpot}}?</h2>
+<div style="margin-top: 2px; font-size: 13px; color: var(--muted)">Optional. Pick everything that's wrong, then send one alert</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button class="ping {{pSpillCls}}" aria-pressed="{{pSpillP}}" onClick="{{pSpillTog}}"><span class="ping-chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg>Spill / Accident</button>
+<button class="ping {{pTPCls}}" aria-pressed="{{pTPP}}" onClick="{{pTPTog}}"><span class="ping-chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="5"></circle><circle cx="8" cy="9" r="1.5"></circle><path d="M8 4h10a1 1 0 0 1 1 1v15l-2-1-2 1-2-1-2 1v-6"></path></svg>Out of Toilet Paper</button>
+<button class="ping {{pTowelCls}}" aria-pressed="{{pTowelP}}" onClick="{{pTowelTog}}"><span class="ping-chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 11V4.5a1.5 1.5 0 0 1 3 0V11M13 11V5.5a1.5 1.5 0 0 1 3 0V12M16 10a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.4-4a1.5 1.5 0 0 1 2.5-1.6L7 14"></path></svg>No Paper Towels</button>
+<button class="ping {{pSoapCls}}" aria-pressed="{{pSoapP}}" onClick="{{pSoapTog}}"><span class="ping-chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11h8v9a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-9z"></path><path d="M12 11V7M9.5 7h6M15.5 7V5"></path></svg>No Hand Soap</button>
+<button class="ping {{pDirtyCls}}" aria-pressed="{{pDirtyP}}" onClick="{{pDirtyTog}}"><span class="ping-chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>Needs Cleaning</button>
+<button class="ping {{pOOOCls}}" aria-pressed="{{pOOOP}}" onClick="{{pOOOTog}}"><span class="ping-chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>Out of Order</button>
+</div>
+<button class="btn btn-alert" disabled="{{pingNone}}" onClick="{{sendPing}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>{{pingSendLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPortal}}" hint-placeholder-val="{{ false }}">
+<div class="noscroll" style="height: 656px; flex: none; overflow-y: auto; box-sizing: border-box; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+
+<sc-if value="{{hasJob}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<button class="linkbtn" style="align-self: flex-start; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 0; height: 36px" onClick="{{closeJob}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>All jobs</button>
+<div>
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Job {{job.ref}} · {{job.viewLabel}}</div>
+<h2 style="margin: 4px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25">{{job.name}}</h2>
+<div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+<span class="pill {{job.statusPill}}">{{job.statusText}}</span><span class="pill {{job.prioPill}}">{{job.prio}}</span><span style="font-size: 12.5px; color: var(--muted)">{{job.countText}}</span>
+</div>
+<sc-if value="{{job.hasDir}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px; display: flex; gap: 6px; font-size: 12.5px; line-height: 1.4"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px; color: var(--coInk)"><path d="M3 11 21 3l-8 18-2-8-8-2z"></path></svg><span>{{job.dir}}</span></div></sc-if>
+</div>
+<div class="jsteps" role="list" aria-label="Job progress">
+<sc-for list="{{job.steps}}" as="st" hint-placeholder-count="4">
+<div class="jstep {{st.cls}}" role="listitem"><span class="jdot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="jlab">{{st.label}}</span><span class="jtime">{{st.time}}</span></div>
+</sc-for>
+</div>
+<div style="padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between"><h3 style="margin: 0; font-size: 15px; font-weight: 700">Checklist</h3><span style="font-size: 12.5px; font-weight: 600; color: var(--muted)">{{job.doneText}}</span></div>
+<div class="prog" style="flex: none"><div class="prog-fill" style="transform: scaleX({{job.frac}})"></div></div>
+<sc-for list="{{job.items}}" as="it" hint-placeholder-count="3">
+<button class="jobitem {{it.cls}}" aria-pressed="{{it.pressed}}" onClick="{{it.toggle}}"><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="jobitem-name">{{it.issue}}<sc-if value="{{it.multi}}" hint-placeholder-val="{{ false }}"><span class="pill pill-alert" style="min-height: 18px; padding: 0 6px; font-size: 10.5px; margin-left: 6px">{{it.nText}}</span></sc-if></span><span style="font-size: 11.5px; font-weight: 500; color: var(--muted)">{{it.when}} · {{it.source}}</span></span></button>
+</sc-for>
+<sc-if value="{{job.lockNote}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: var(--muted)">{{job.lockText}}</div></sc-if>
+</div>
+<sc-if value="{{job.showAccept}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{job.accept}}">Accept job</button></sc-if>
+<sc-if value="{{job.showArrive}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{job.arrive}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>I'm here · start cleaning</button></sc-if>
+<sc-if value="{{job.showCheckAll}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" onClick="{{job.checkAll}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Check all items</button></sc-if>
+<sc-if value="{{job.showConfirm}}" hint-placeholder-val="{{ false }}"><div class="pop" style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; line-height: 1.4; text-align: center; color: var(--muted)">All items checked. Confirm to close the job.</div><button class="btn btn-clean" onClick="{{job.confirm}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>Confirm job complete</button></div></sc-if>
+<div style="padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700">Timeline</h3>
+<div class="tline">
+<sc-for list="{{job.events}}" as="ev" hint-placeholder-count="3">
+<div class="tl-row {{ev.cls}}"><span class="tl-dot"></span><div style="min-width: 0; flex: 1"><div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13.5px; font-weight: 600">{{ev.label}}</span><span style="font-size: 12px; color: var(--muted); flex: none">{{ev.time}}</span></div><div style="font-size: 12.5px; line-height: 1.4; color: var(--muted)">{{ev.detail}}</div></div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{noJob}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="min-width: 0">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">{{portalKicker}}</div>
+<h2 style="margin: 4px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">Iowa Demo Network</h2>
+<div style="margin-top: 2px; font-size: 13px; color: var(--muted)">Maple Ridge Mall + 6 partner sites · {{partnerCount}} restrooms</div>
+</div>
+</div>
+<div role="group" aria-label="Portal view" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--soft); flex: none">
+<button class="seg {{pvMgr}}" aria-pressed="{{pvMgrP}}" onClick="{{viewMgr}}" style="display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"></path></svg>Manager</button>
+<button class="seg {{pvCrew}}" aria-pressed="{{pvCrewP}}" onClick="{{viewCrew}}" style="display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3 11 11"></path><path d="M8.5 9.5 14.5 15.5"></path><path d="M9 10c-3 1-5 3-6 7l2 2 2-1-1 3h3l1-2 2 1 2-2c1-3 1-5 0-6"></path></svg>Crew<sc-if value="{{hasOpenJobs}}" hint-placeholder-val="{{ true }}"><span style="min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 10px; background: var(--am); color: var(--pinInk); font-size: 11.5px; font-weight: 700; line-height: 20px">{{alertCount}}</span></sc-if></button>
+</div>
+
+<sc-if value="{{isMgr}}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button class="plan {{planLocal}}" aria-pressed="{{planLocalP}}" onClick="{{pickLocal}}">
+<div style="display: flex; align-items: baseline; gap: 2px"><span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em">$9</span><span style="font-size: 13px; color: var(--muted)">/mo</span></div>
+<div style="font-size: 14px; font-weight: 600">Local Storefront</div>
+<div style="font-size: 12px; line-height: 1.4; color: var(--muted)">1 restroom · QR stall sticker · Verified badge on map</div>
+</button>
+<button class="plan {{planMall}}" aria-pressed="{{planMallP}}" onClick="{{pickMall}}">
+<div style="display: flex; align-items: baseline; gap: 2px"><span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em">$49</span><span style="font-size: 13px; color: var(--muted)">/mo</span></div>
+<div style="font-size: 14px; font-weight: 600">Mall / Multi-Stall</div>
+<div style="font-size: 12px; line-height: 1.4; color: var(--muted)">Unlimited stalls · Crew dispatch app · Traffic analytics</div>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11.5px; line-height: 1.3; color: var(--muted)">Monthly foot traffic driven</div>
+<div class="t-verified" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">+340</div>
+<div style="font-size: 11px; color: var(--muted)">visitors</div>
+</div>
+<div style="padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11.5px; line-height: 1.3; color: var(--muted)">Avg hygiene rating</div>
+<div style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">{{avgScore}}</div>
+<div style="font-size: 11px; color: var(--muted)">of 10 · {{partnerCount}} sites</div>
+</div>
+<div style="padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11.5px; line-height: 1.3; color: var(--muted)">Open jobs</div>
+<div class="{{alertCls}}" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">{{alertCount}}</div>
+<div style="font-size: 11px; color: var(--muted)">{{issueCountText}} · {{enrouteText}}</div>
+</div>
+</div>
+<div style="padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em">Live dispatch</h3>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted)"><span class="live" style="width: 8px; height: 8px; border-radius: 4px; background: var(--am)"></span>Live</span>
+</div>
+<sc-for list="{{queueItems}}" as="q" hint-placeholder-count="2">
+<button class="jobrow" onClick="{{q.open}}">
+<div style="flex: 1; min-width: 0"><div style="font-size: 13.5px; font-weight: 600; line-height: 1.35">{{q.short}} · {{q.countText}}</div><div style="font-size: 12px; line-height: 1.35; color: var(--muted)">{{q.doneText}} · {{q.lastText}}</div></div>
+<span class="pill {{q.statusPill}}" style="min-height: 24px; padding: 2px 8px; font-size: 11.5px; flex: none">{{q.statusText}}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+<sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}"><div class="t-verified" style="font-size: 13.5px; font-weight: 600">All clear. No open jobs.</div></sc-if>
+<sc-for list="{{resolvedItems}}" as="r" hint-placeholder-count="1">
+<button class="jobrow" onClick="{{r.open}}">
+<div style="flex: 1; min-width: 0"><div style="font-size: 13.5px; font-weight: 600; line-height: 1.35">{{r.short}} · {{r.countText}}</div><div style="font-size: 12px; line-height: 1.35; color: var(--muted)">Completed {{r.doneAt}}</div></div>
+<span class="pill pill-verified" style="min-height: 24px; padding: 2px 8px; font-size: 11.5px; flex: none">Completed</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+<button class="btn btn-ghost" style="height: 44px; font-size: 14px; border-radius: 10px" onClick="{{viewCrew}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3 11 11"></path><path d="M8.5 9.5 14.5 15.5"></path><path d="M9 10c-3 1-5 3-6 7l2 2 2-1-1 3h3l1-2 2 1 2-2c1-3 1-5 0-6"></path></svg>Open Crew view</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCrew}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--soft)">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3 11 11"></path><path d="M8.5 9.5 14.5 15.5"></path><path d="M9 10c-3 1-5 3-6 7l2 2 2-1-1 3h3l1-2 2 1 2-2c1-3 1-5 0-6"></path></svg></div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 14.5px; font-weight: 700">Marcus T. · Maple Ridge crew</div><div style="font-size: 12.5px; color: var(--muted)">On shift · {{crewSummary}}</div></div>
+<span class="pill pill-verified" style="flex: none"><span class="live" style="width: 7px; height: 7px; border-radius: 4px; background: var(--em)"></span>On duty</span>
+</div>
+<sc-for list="{{queueItems}}" as="q" hint-placeholder-count="2">
+<div class="pop" style="padding: 12px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<button class="jobhead" onClick="{{q.open}}">
+<div style="width: 36px; height: 36px; border-radius: 10px; background: var(--amBg); color: var(--amInk); display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg></div>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{q.name}}</span></div>
+<div style="margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span class="pill {{q.statusPill}}" style="min-height: 22px; padding: 1px 8px; font-size: 11.5px">{{q.statusText}}</span><span class="pill {{q.prioPill}}" style="min-height: 22px; padding: 1px 8px; font-size: 11.5px">{{q.prio}}</span><span style="font-size: 12px; color: var(--muted)">{{q.doneText}}</span></div>
+</div>
+<span style="display: flex; align-items: center; gap: 2px; font-size: 12.5px; font-weight: 600; color: var(--coInk); flex: none">Details<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span>
+</button>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{q.items}}" as="it" hint-placeholder-count="3">
+<button class="jobitem {{it.cls}}" aria-pressed="{{it.pressed}}" onClick="{{it.toggle}}"><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="jobitem-name">{{it.issue}}<sc-if value="{{it.multi}}" hint-placeholder-val="{{ false }}"><span class="pill pill-alert" style="min-height: 18px; padding: 0 6px; font-size: 10.5px; margin-left: 6px">{{it.nText}}</span></sc-if></span><span style="font-size: 11.5px; font-weight: 500; color: var(--muted)">{{it.when}} · {{it.source}}</span></span></button>
+</sc-for>
+</div>
+<sc-if value="{{q.showAccept}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" style="height: 44px; font-size: 14px; border-radius: 8px" onClick="{{q.accept}}">Accept job</button></sc-if>
+<sc-if value="{{q.showArrive}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" style="height: 44px; font-size: 14px; border-radius: 8px" onClick="{{q.arrive}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>I'm here · start cleaning</button></sc-if>
+<sc-if value="{{q.showCheckAll}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="height: 44px; font-size: 14px; border-radius: 8px" onClick="{{q.checkAll}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Check all items</button></sc-if>
+<sc-if value="{{q.showConfirm}}" hint-placeholder-val="{{ false }}"><div class="pop" style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 12.5px; line-height: 1.4; text-align: center; color: var(--muted)">All items checked. Confirm to close the job.</div><button class="btn btn-clean" style="height: 44px; font-size: 14px; border-radius: 8px" onClick="{{q.confirm}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>Confirm job complete</button></div></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="pop pill pill-verified" style="min-height: 56px; padding: 12px 14px; border-radius: 14px; font-size: 13.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg><span>All clear. No open jobs right now.</span></div>
+</sc-if>
+<sc-if value="{{hasResolved}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Completed today</div>
+<sc-for list="{{resolvedItems}}" as="r" hint-placeholder-count="1">
+<button class="jobrow" onClick="{{r.open}}">
+<span class="t-verified" style="flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
+<div style="flex: 1; min-width: 0"><div style="font-size: 13px; font-weight: 600; line-height: 1.35">{{r.name}}</div><div class="t-verified" style="font-size: 12px; font-weight: 500">Completed {{r.doneAt}} · {{r.countText}}</div></div>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isAccount}}" hint-placeholder-val="{{ false }}">
+<div class="noscroll" style="height: 656px; flex: none; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+
+<sc-if value="{{isSignup}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 44px">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><button class="ibtn" aria-label="Previous step" onClick="{{stepBack}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button></sc-if>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted)">Step {{signStep}} of 3 · {{stepName}}</div>
+</div>
+<div style="display: flex; gap: 6px" aria-hidden="true">
+<div class="prog"><div class="prog-fill {{prog1}}"></div></div>
+<div class="prog"><div class="prog-fill {{prog2}}"></div></div>
+<div class="prog"><div class="prog-fill {{prog3}}"></div></div>
+</div>
+</div>
+
+<sc-if value="{{st1}}" hint-placeholder-val="{{ true }}">
+<div class="{{slideCls}}" style="display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Create your account</h2>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted)">Save favorite stops and earn Verified Reviewer status. No account is needed to rate or report a problem.</p>
+</div>
+<div class="{{nameShake}}" style="display: flex; flex-direction: column; gap: 6px">
+<label class="flabel">Full name<input class="field {{nameErrCls}}" type="text" autoComplete="name" placeholder="Jordan Avery" value="{{fName}}" onChange="{{onName}}"></label>
+<sc-if value="{{hasNameErr}}" hint-placeholder-val="{{ false }}"><div class="ferr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg>{{errName}}</div></sc-if>
+</div>
+<div class="{{emailShake}}" style="display: flex; flex-direction: column; gap: 6px">
+<label class="flabel">Email<input class="field {{emailErrCls}}" type="email" autoComplete="email" placeholder="you@example.com" value="{{fEmail}}" onChange="{{onEmail}}"></label>
+<sc-if value="{{hasEmailErr}}" hint-placeholder-val="{{ false }}"><div class="ferr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg>{{errEmail}}</div></sc-if>
+</div>
+<button class="btn btn-primary" onClick="{{next1}}">Continue</button>
+<div style="display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted)">Already have an account?<button class="linkbtn" onClick="{{goSignin}}">Sign in</button></div>
+<button class="btn btn-ghost" onClick="{{continueGuest}}">Continue as guest</button>
+<div style="margin-top: -6px; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--muted)">Find, rate and report restrooms without an account.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{st2}}" hint-placeholder-val="{{ false }}">
+<div class="{{slideCls}}" style="display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Set a password</h2>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted)">For {{fEmail}}</p>
+</div>
+<div class="{{pwShake}}" style="display: flex; flex-direction: column; gap: 6px">
+<div class="flabel"><span>Password</span>
+<div style="position: relative"><input class="field field-pw {{pwErrCls}}" type="{{pwType}}" autoComplete="new-password" aria-label="Password" placeholder="Create a password" value="{{fPw}}" onChange="{{onPw}}"><button class="eye" type="button" aria-label="{{eyeLabel}}" onClick="{{toggleEye}}"><span class="swap-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{eyeCls}}"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{eyeOffCls}}"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.5M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></span></button></div>
+</div>
+<sc-if value="{{hasPwErr}}" hint-placeholder-val="{{ false }}"><div class="ferr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg>{{errPw}}</div></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; display: flex; gap: 4px" aria-hidden="true">
+<span class="sbar {{sb1}}"></span><span class="sbar {{sb2}}"></span><span class="sbar {{sb3}}"></span><span class="sbar {{sb4}}"></span>
+</div>
+<span style="width: 64px; text-align: right; font-size: 12.5px; font-weight: 600; color: var(--muted)">{{strengthLabel}}</span>
+</div>
+<sc-for list="{{rules}}" as="ru" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px">
+<span class="swap-wrap {{ru.tone}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{ru.offCls}}"><circle cx="12" cy="12" r="9"></circle></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{ru.onCls}}"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
+<span class="{{ru.tone}}">{{ru.label}}</span>
+</div>
+</sc-for>
+</div>
+<div class="{{pw2Shake}}" style="display: flex; flex-direction: column; gap: 6px">
+<label class="flabel">Confirm password<input class="field {{pw2ErrCls}}" type="{{pwType}}" autoComplete="new-password" placeholder="Type it again" value="{{fPw2}}" onChange="{{onPw2}}"></label>
+<sc-if value="{{hasPw2Err}}" hint-placeholder-val="{{ false }}"><div class="ferr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg>{{errPw2}}</div></sc-if>
+</div>
+<button class="btn btn-primary" onClick="{{next2}}">Continue</button>
+</div>
+</sc-if>
+
+<sc-if value="{{st3}}" hint-placeholder-val="{{ false }}">
+<div class="{{slideCls}}" style="display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Personalize</h2>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted)">We'll put the stops that matter to you first.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600">I'm usually…</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{roleItems}}" as="ro" hint-placeholder-count="4">
+<button class="tag {{ro.cls}}" aria-pressed="{{ro.pressed}}" onClick="{{ro.toggle}}">{{ro.label}}</button>
+</sc-for>
+</div>
+</div>
+<button role="switch" aria-checked="{{notifyAria}}" onClick="{{toggleNotify}}" style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-align: left; cursor: pointer">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: var(--coBg); color: var(--coInk); display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Verified Clean alerts</span><span style="display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--muted)">Tell me when a nearby restroom is freshly cleaned</span></span>
+<span class="sw {{notifySw}}"></span>
+</button>
+<p style="margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted)">By creating an account you agree to the Terms and Privacy Policy. Ratings are anonymous on the map.</p>
+<button class="btn btn-primary" onClick="{{createAccount}}">Create account</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isSignin}}" hint-placeholder-val="{{ false }}">
+<div class="slide-back" style="display: flex; flex-direction: column; gap: 16px; padding-top: 12px">
+<div>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Welcome back</h2>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted)">Sign in to save favorite stops. You can rate and report problems as a guest.</p>
+</div>
+<label class="flabel">Email<input class="field" type="email" autoComplete="email" placeholder="you@example.com" value="{{siEmail}}" onChange="{{onSiEmail}}"></label>
+<div class="{{siShake}}" style="display: flex; flex-direction: column; gap: 6px">
+<div class="flabel"><span>Password</span>
+<div style="position: relative"><input class="field field-pw {{siErrCls}}" type="{{pwType}}" autoComplete="current-password" aria-label="Password" aria-invalid="{{siInvalid}}" placeholder="Your password" value="{{siPw}}" onChange="{{onSiPw}}"><button class="eye" type="button" aria-label="{{eyeLabel}}" onClick="{{toggleEye}}"><span class="swap-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{eyeCls}}"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{eyeOffCls}}"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.5M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></span></button></div>
+</div>
+<sc-if value="{{siErr}}" hint-placeholder-val="{{ false }}"><div class="ferr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg>Incorrect password. Try again.</div></sc-if>
+</div>
+<div style="padding: 10px 12px; border-radius: 12px; background: var(--soft); font-size: 12.5px; line-height: 1.4; color: var(--muted)">{{siHint}}</div>
+<button class="btn btn-primary" onClick="{{signIn}}">Sign in</button>
+<div style="display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted)">New here?<button class="linkbtn" onClick="{{goSignup}}">Create an account</button></div>
+<button class="btn btn-ghost" onClick="{{continueGuest}}">Continue as guest</button>
+<div style="margin-top: -6px; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--muted)">Find, rate and report restrooms without an account.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 16px; padding-top: 8px">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 64px; height: 64px; border-radius: 32px; background: var(--co); color: var(--onCo); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; flex: none">{{initials}}</div>
+<div style="min-width: 0">
+<div style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">{{accName}}</div>
+<div style="margin-top: 2px; font-size: 13.5px; color: var(--muted)">{{accEmail}}</div>
+</div>
+</div>
+<span class="pill pill-verified" style="align-self: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z" style="fill: var(--gold); stroke: var(--goldD)"></path><path d="m9 12 2 2 4-4" style="stroke: var(--emDeep)"></path></svg>Verified Reviewer</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line)"><div style="font-size: 22px; font-weight: 700">{{checkins}}</div><div style="margin-top: 4px; font-size: 12px; color: var(--muted)">Check-ins</div></div>
+<div style="padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line)"><div style="font-size: 22px; font-weight: 700">{{resolvedCount}}</div><div style="margin-top: 4px; font-size: 12px; color: var(--muted)">Alerts resolved</div></div>
+<div style="padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line)"><div style="font-size: 22px; font-weight: 700">{{savedCount}}</div><div style="margin-top: 4px; font-size: 12px; color: var(--muted)">Saved stops</div></div>
+</div>
+<div style="padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600">Your preferences</div>
+<div style="font-size: 13.5px; line-height: 1.45; color: var(--muted)">{{prefsText}}</div>
+</div>
+<button class="btn btn-ghost" onClick="{{signOut}}">Sign out</button>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<nav aria-label="Main" style="position: relative; height: 84px; flex: none; margin-top: auto; display: flex; align-items: flex-start; background: var(--card); border-top: 1px solid var(--line)">
+<button class="navb {{navMap}}" style="height: 58px; padding: 0" aria-current="{{navMapCur}}" onClick="{{goMap}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>Map</button>
+<button class="navb {{navScan}}" style="height: 58px; padding: 0" aria-current="{{navScanCur}}" onClick="{{goScan}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>QR Check-In</button>
+<button class="navb {{navPortal}}" style="height: 58px; padding: 0" aria-current="{{navPortalCur}}" onClick="{{goPortal}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"></path></svg>Partner Portal</button>
+<button class="navb {{navAcct}}" style="height: 58px; padding: 0" aria-current="{{navAcctCur}}" onClick="{{goAccount}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Account</button>
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--ink)"></span>
+</nav>
+
+<sc-if value="{{searchOpen}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="dialog" aria-label="Search restrooms" style="position: absolute; left: 0; right: 0; top: 104px; bottom: 84px; background: var(--bg); z-index: 14; display: flex; flex-direction: column">
+<div style="flex: none; padding: 8px 16px; display: flex; gap: 8px; align-items: center">
+<button class="ibtn" aria-label="Close search" onClick="{{closeSearch}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+<div style="position: relative; flex: 1; min-width: 0">
+<span style="position: absolute; left: 13px; top: 13px; color: var(--muted); pointer-events: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+<input class="field" style="height: 44px; padding-left: 40px" type="search" aria-label="Search restrooms by place, brand or type" placeholder="Truck stop, pharmacy, park…" value="{{q}}" onChange="{{onQ}}" autoFocus="{{ true }}">
+</div>
+</div>
+<div class="noscroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 4px 16px 20px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{catsWrap}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Browse by place type</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{catItems}}" as="ct" hint-placeholder-count="17"><button class="tag {{ct.cls}}" aria-pressed="{{ct.pressed}}" onClick="{{ct.pick}}">{{ct.label}}<span style="font-size: 12px; color: var(--muted)">{{ct.count}}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{catsRow}}" hint-placeholder-val="{{ false }}">
+<div class="noscroll hscroll" ref="{{hsRef}}" onPointerDown="{{hsDown}}" onPointerMove="{{hsMove}}" onPointerUp="{{hsUp}}" onPointerCancel="{{hsUp}}" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; flex: none">
+<sc-for list="{{catItems}}" as="ct" hint-placeholder-count="6"><button class="tag {{ct.cls}}" style="flex: none" aria-pressed="{{ct.pressed}}" onClick="{{ct.pick}}">{{ct.label}}<span style="font-size: 12px; color: var(--muted)">{{ct.count}}</span></button></sc-for>
+<span aria-hidden="true" style="flex: none; width: 24px"></span>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">{{resultsTitle}}</div>
+<sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+<button class="res" onClick="{{r.open}}">
+<span class="badge badge-{{r.status}}" style="width: 44px; height: 44px; font-size: 16px; border-radius: 10px">{{r.score}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+<span style="display: block; font-size: 12.5px; line-height: 1.35; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.sub}}</span>
+<span class="{{r.busyCls}}" style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; line-height: 1.35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>{{r.busy}}</span>
+</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 20px 16px; border-radius: 16px; background: var(--soft); text-align: center; font-size: 13.5px; line-height: 1.45; color: var(--muted)">No restrooms match “{{q}}” yet. Try a place type above.</div>
+</sc-if>
+</div>
+<div style="font-size: 12px; line-height: 1.4; color: var(--muted)">Demo data: scores, codes and busy times are illustrative.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="Close details" onClick="{{closeSel}}" style="position: absolute; left: 0; right: 0; top: 104px; height: 656px; border: 0; padding: 0; margin: 0; background: var(--scrim); cursor: pointer; z-index: 10"></button>
+<section class="sheet" aria-label="Restroom details" style="position: absolute; left: 0; right: 0; bottom: 84px; height: 600px; box-sizing: border-box; border-radius: 22px 22px 0 0; background: var(--card2); border-top: 1px solid var(--line); display: flex; flex-direction: column; z-index: 11">
+<div style="flex: none; padding-top: 8px; display: flex; justify-content: center"><span style="width: 40px; height: 5px; border-radius: 3px; background: var(--lineStrong)"></span></div>
+<div class="noscroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="flex: 1; min-width: 0">
+<h2 style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25">{{sel.name}}</h2>
+<div style="margin-top: 3px; font-size: 13px; color: var(--muted)">{{sel.area}}</div>
+</div>
+<button class="ibtn" aria-label="Close" onClick="{{closeSel}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px; background: var(--soft)">
+<div style="display: flex; align-items: baseline; gap: 4px; flex: none">
+<span class="t-{{sel.status}}" style="font-size: 46px; font-weight: 700; letter-spacing: -0.03em; line-height: 1">{{sel.score}}</span>
+<span style="font-size: 15px; font-weight: 500; color: var(--muted)">/ 10</span>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+<span class="pill pill-{{sel.status}}"><sc-if value="{{sel.isVerified}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z" style="fill: var(--gold); stroke: var(--goldD)"></path><path d="m9 12 2 2 4-4" style="stroke: var(--emDeep)"></path></svg></sc-if>{{sel.seal}}</span>
+<div style="font-size: 12.5px; color: var(--muted)">Last cleaned <span style="color: var(--ink); font-weight: 600">{{sel.cleaned}}</span></div>
+</div>
+</div>
+<div class="pill pill-{{sel.status}}" style="align-self: flex-start; font-size: 13px">{{sel.line}}</div>
+<div style="padding: 14px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Address</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.4; user-select: text; -webkit-user-select: text">{{sel.address}}</div>
+<button class="ibtn" aria-label="{{copyAddrAria}}" onClick="{{copyAddr}}"><span class="swap-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{addrCopyCls}}"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{addrCheckCls}}"><path d="M20 6 9 17l-5-5"></path></svg></span></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a class="btn btn-ghost" href="{{sel.appleUrl}}" target="_blank" rel="noopener" style="height: 44px; font-size: 13.5px; padding: 0 10px; border-radius: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>Apple Maps</a>
+<a class="btn btn-ghost" href="{{sel.googleUrl}}" target="_blank" rel="noopener" style="height: 44px; font-size: 13.5px; padding: 0 10px; border-radius: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Google Maps</a>
+</div>
+</div>
+<div style="flex: none; border-radius: 16px; border: 1px solid var(--line); overflow: hidden">
+<button class="acc-head" aria-expanded="{{hoursAria}}" onClick="{{toggleHours}}"><span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="{{sel.openCls}}">{{sel.openLabel}}</span></span><span style="display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; font-weight: 500">{{sel.openNext}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="acc-chev {{hoursChev}}"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<div class="acc-body {{hoursCls}}">
+<div style="padding: 0 14px 14px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{sel.week}}" as="wk" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px"><span class="{{wk.cls}}">{{wk.day}}</span><span class="{{wk.cls}}">{{wk.hours}}</span></div></sc-for>
+<sc-if value="{{sel.hasHoursNote}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--muted)">{{sel.hoursNote}}</div></sc-if>
+</div>
+</div>
+</div>
+<div style="padding: 14px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>How busy</div>
+<span class="pill {{sel.busyPill}}">{{sel.busy}}</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 3px; height: 52px" role="img" aria-label="{{sel.busyAria}}">
+<sc-for list="{{sel.bars}}" as="hb" hint-placeholder-count="18"><span class="hbar {{hb.cls}}" style="height: {{hb.h}}px"></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); font-size: 11px; color: var(--muted)" aria-hidden="true"><span>6a</span><span>9a</span><span>12p</span><span>3p</span><span>6p</span><span>9p</span></div>
+<div style="font-size: 12.5px; line-height: 1.4; color: var(--muted)">{{sel.peak}} Estimated from QR check-ins and foot traffic.</div>
+</div>
+<div style="padding: 14px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Live Door Code Vault</div>
+<sc-if value="{{sel.hasCode}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{codeHidden}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{reveal}}" style="height: 60px; border-radius: 10px; border: 1.5px dashed var(--lineStrong); background: var(--soft); color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer"><span aria-hidden="true" style="font-size: 22px; letter-spacing: 6px; font-weight: 700">••••</span><span style="font-size: 13.5px; font-weight: 600">Tap to reveal code</span></button>
+</sc-if>
+<sc-if value="{{codeShown}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; gap: 8px">
+<div style="flex: 1; height: 60px; border-radius: 10px; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; letter-spacing: 0.14em">{{sel.code}}</div>
+<button class="btn btn-ghost" style="width: 104px; height: 60px; font-size: 14px; border-radius: 10px; flex: none" onClick="{{copyCode}}"><span class="swap-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{copyIconCls}}"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="swap {{copiedIconCls}}"><path d="M20 6 9 17l-5-5"></path></svg></span><span>{{copyLabel}}</span></button>
+</div>
+</sc-if>
+<div class="t-verified" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{sel.codeNote}}</div>
+</sc-if>
+<sc-if value="{{sel.noCode}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 13.5px; color: var(--muted)">No code needed. Open access during business hours.</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Amenities · hover or focus for details</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div class="amen {{sel.a1}}" tabIndex="0" onMouseEnter="{{tip1}}" onMouseLeave="{{tipOff}}" onFocus="{{tip1}}" onBlur="{{tipOff}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 8h12l-1 12H7L6 8z"></path><path d="M9 8a3 3 0 0 1 6 0"></path><path d="M3 3l18 18"></path></svg><div style="min-width: 0"><div style="font-size: 13px; font-weight: 600; line-height: 1.25">Purchase-Free</div><div style="font-size: 11.5px">{{sel.a1t}}</div></div><span class="tip {{t1}}" role="tooltip">Use it without buying anything.</span></div>
+<div class="amen {{sel.a2}}" tabIndex="0" onMouseEnter="{{tip2}}" onMouseLeave="{{tipOff}}" onFocus="{{tip2}}" onBlur="{{tipOff}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 11V4.5a1.5 1.5 0 0 1 3 0V11M13 11V5.5a1.5 1.5 0 0 1 3 0V12M16 10a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.4-4a1.5 1.5 0 0 1 2.5-1.6L7 14"></path></svg><div style="min-width: 0"><div style="font-size: 13px; font-weight: 600; line-height: 1.25">Touchless Soap &amp; Faucets</div><div style="font-size: 11.5px">{{sel.a2t}}</div></div><span class="tip {{t2}}" role="tooltip">Sensor soap, faucets and dryers.</span></div>
+<div class="amen {{sel.a3}}" tabIndex="0" onMouseEnter="{{tip3}}" onMouseLeave="{{tipOff}}" onFocus="{{tip3}}" onBlur="{{tipOff}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="7" r="3"></circle><path d="M8 21v-3a4 4 0 0 1 8 0v3M5 13l4-2M19 13l-4-2"></path></svg><div style="min-width: 0"><div style="font-size: 13px; font-weight: 600; line-height: 1.25">Baby Changing Table</div><div style="font-size: 11.5px">{{sel.a3t}}</div></div><span class="tip {{t3}}" role="tooltip">Fold-down changing table in this restroom.</span></div>
+<div class="amen {{sel.a4}}" tabIndex="0" onMouseEnter="{{tip4}}" onMouseLeave="{{tipOff}}" onFocus="{{tip4}}" onBlur="{{tipOff}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="4.5" r="1.6"></circle><path d="M11 8v5h5l2 6"></path><path d="M8 11a5.5 5.5 0 1 0 6.5 7.5"></path></svg><div style="min-width: 0"><div style="font-size: 13px; font-weight: 600; line-height: 1.25">True ADA Stall</div><div style="font-size: 11.5px">{{sel.a4t}}</div></div><span class="tip {{t4}}" role="tooltip">Wide stall, grab bars, 60-inch turning space.</span></div>
+</div>
+</div>
+<div style="flex: none; border-radius: 16px; border: 1px solid var(--line); overflow: hidden">
+<button class="acc-head" aria-expanded="{{accAria}}" onClick="{{toggleAcc}}"><span>Recent check-ins</span><span style="display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; font-weight: 500">{{sel.checkCount}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="acc-chev {{accChev}}"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<div class="acc-body {{accCls}}">
+<div style="padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{sel.checks}}" as="ck" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<span style="width: 8px; height: 8px; border-radius: 4px; margin-top: 6px; flex: none; background: {{ck.dot}}"></span>
+<div style="min-width: 0"><div style="font-size: 13.5px; font-weight: 600; line-height: 1.35">{{ck.what}}</div><div style="margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted)"><span>{{ck.meta}}</span><sc-if value="{{ck.onSite}}" hint-placeholder-val="{{ false }}"><span class="pill pill-verified" style="min-height: 20px; padding: 0 7px; font-size: 11px; gap: 4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z" style="fill: var(--gold); stroke: var(--goldD)"></path><path d="m9 12 2 2 4-4" style="stroke: var(--emDeep)"></path></svg>Verified on site</span></sc-if><sc-if value="{{ck.nearby}}" hint-placeholder-val="{{ false }}"><span class="pill pill-community" style="min-height: 20px; padding: 0 7px; font-size: 11px; gap: 4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>Nearby · no scan</span></sc-if></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 2px">
+<sc-if value="{{navClosed}}" hint-placeholder-val="{{ true }}">
+<button class="btn btn-primary" onClick="{{navigate}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2z"></path></svg><span>Navigate · {{sel.eta}}</span></button>
+</sc-if>
+<sc-if value="{{navOpen}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px; background: var(--coBg)">
+<div style="font-size: 13px; font-weight: 600; color: var(--coInk)">Open turn-by-turn directions in</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a class="btn btn-primary" href="{{sel.appleDir}}" target="_blank" rel="noopener" style="height: 44px; font-size: 14px; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>Apple Maps</a>
+<a class="btn btn-primary" href="{{sel.googleDir}}" target="_blank" rel="noopener" style="height: 44px; font-size: 14px; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Google Maps</a>
+</div>
+<sc-if value="{{sel.hasIndoor}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--ink)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px; color: var(--coInk)"><path d="M3 11 21 3l-8 18-2-8-8-2z"></path></svg><span>{{sel.indoorDir}}</span></div></sc-if>
+<button class="linkbtn" style="align-self: flex-start; height: 32px; padding: 0" onClick="{{navCancel}}">Cancel</button>
+</div>
+</sc-if>
+<div style="padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700">Quick rate</h3>
+<span class="pill {{sel.qPill}}" style="min-height: 24px; padding: 2px 9px; font-size: 11.5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>{{sel.qBadge}}</span>
+</div>
+<sc-if value="{{sel.canQuick}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button class="rate {{sel.qSpot}}" style="height: 64px; font-size: 13px" aria-pressed="{{sel.qSpotP}}" onClick="{{sel.quickSpotless}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>Spotless</button>
+<button class="rate {{sel.qOk}}" style="height: 64px; font-size: 13px" aria-pressed="{{sel.qOkP}}" onClick="{{sel.quickOkay}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 15h8M9 9.5h.01M15 9.5h.01"></path></svg>Okay</button>
+<button class="rate {{sel.qDirty}}" style="height: 64px; font-size: 13px" aria-pressed="{{sel.qDirtyP}}" onClick="{{sel.quickDirty}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19L12 4z"></path><path d="M12 10v4M12 17v.01"></path></svg>Dirty</button>
+</div>
+</sc-if>
+<div style="font-size: 12.5px; line-height: 1.45; color: var(--muted)">{{sel.qNote}}</div>
+</div>
+<button class="btn btn-ghost" onClick="{{simulateScan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg><span>Simulate In-Stall QR Scan</span></button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{showPingBanner}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="status" style="position: absolute; left: 12px; right: 12px; bottom: 96px; box-sizing: border-box; padding: 14px; border-radius: 22px; background: var(--card2); border: 2px solid var(--am); display: flex; flex-direction: column; gap: 10px; z-index: 12; box-shadow: var(--shadow)">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<span class="live" style="width: 10px; height: 10px; border-radius: 5px; background: var(--am); margin-top: 5px; flex: none"></span>
+<div style="min-width: 0">
+<div class="t-alert" style="font-size: 14px; font-weight: 700">Cleaning Alert Sent • Just now</div>
+<div style="margin-top: 2px; font-size: 13px; line-height: 1.35; font-weight: 600">{{pingedText}}</div>
+<div style="margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--muted)">{{pingedNote}}</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="btn btn-ghost" style="height: 44px; font-size: 13.5px; border-radius: 8px" onClick="{{viewOnMap}}">See pin on map</button>
+<button class="btn btn-primary" style="height: 44px; font-size: 13.5px; border-radius: 8px" onClick="{{goPortal}}">Open Portal</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="status" style="position: absolute; left: 0; right: 0; bottom: 100px; display: flex; justify-content: center; pointer-events: none; z-index: 20"><div style="max-width: 340px; box-sizing: border-box; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; white-space: nowrap">{{toast}}</div></div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"brand":{"editor":"text","default":"LooKey","section":"Brand"},"tagline":{"editor":"text","default":"Clean restrooms, verified in real time.","section":"Brand"},"scene":{"editor":"enum","default":"map","options":["map","venue","search","search-cat","route","us","detail","vault","vault-open","scan","scan-camera","scan-rated","scan-pinged","portal","portal-crew","portal-job","portal-resolved","signup","signup-password","signin-error","profile"],"section":"Start screen"},"night":{"editor":null},"toggleNight":{"editor":null},"sceneKey":{"editor":null},"resetKey":{"editor":null},"emit":{"editor":null},"$preview":{"width":402,"height":856}}'>
+class Component extends DCLogic {
+  defs() {
+    return {
+      night: false, switching: false, tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'all', selected: null,
+      revealed: false, copied: false, toast: '', scanId: 'jc-food', rating: null, tags: [], ratingSent: false, pinged: null,
+      plan: 'mall', locs: {},
+      queue: [{ id: 'q0', ref: '#1042', locId: 'jc-food', status: 'new', reportedAt: this.t0() - 180000, items: [{ k: 'i0', issue: 'No Paper Towels', when: 'Reported 3m ago', source: 'Community report', n: 1, done: false }], events: [{ t: this.t0() - 180000, label: 'Reported', detail: 'Community report · No Paper Towels' }] }], jobOpen: null, pingSel: [], pingMerged: false, scanSpot: 'Stall 07', quick: {}, qrRated: {},
+      resolved: [], flashId: null, seq: 1, carIndex: 0, accOpen: false, tipId: 0, tipSlow: true, tipWarm: false,
+      auth: 'signup', signStep: 1, dir: 'fwd', form: { name: '', email: '', pw: '', pw2: '', roles: [], notify: true },
+      showPw: false, errs: {}, shakeN: 0, account: null, siEmail: '', siPw: '', siErr: false, checkins: 0,
+      searchOpen: false, q: '', cat: '', scanPhase: 'form', scanAuto: true, flash: false, addrCopied: false, level: 1, navOpen: false, hoursOpen: false, mePulse: false, portalView: 'manager'
+    };
+  }
+
+  initial() {
+    if (!this._init) this._init = Object.assign(this.defs(), this.scenePatch(this.props.scene || 'map', this.defs()));
+    return this._init;
+  }
+
+  s() { return Object.assign({}, this.defs(), this._booted ? {} : this.initial(), this.state || {}); }
+
+  componentDidMount() {
+    this.setState(Object.assign({}, this.initial(), this.state || {}));
+    this._booted = true;
+    const st = this.initial();
+    if (st.tab === 'scan' && st.scanPhase === 'camera' && st.scanAuto) this.armScan();
+    this.snap();
+  }
+
+  clearScan() { clearTimeout(this._s1); clearTimeout(this._s2); clearTimeout(this._s3); this._scanArmed = false; }
+  armScan() { this.clearScan(); this._scanArmed = true; this._s1 = setTimeout(() => { this._scanArmed = false; this.foundScan(); }, 3000); }
+  foundScan() {
+    const s = this.s();
+    if (s.tab !== 'scan' || s.scanPhase !== 'camera') return;
+    this.clearScan();
+    this.setState({ scanPhase: 'found' });
+    this._s2 = setTimeout(() => {
+      const cur = this.s();
+      if (cur.tab !== 'scan' || cur.scanPhase !== 'found') return;
+      this.setState({ scanPhase: 'form' });
+      if (cur.scanAuto === 'loop') {
+        this._s3 = setTimeout(() => {
+          const now = this.s();
+          if (now.tab === 'scan' && now.scanPhase === 'form' && now.rating == null && !now.tags.length) this.setState({ scanPhase: 'camera' });
+        }, 6000);
+      }
+    }, 1000);
+  }
+
+  copyText(text, okMsg) {
+    const fail = () => this.showToast('Copy blocked here. Press and hold to select.');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => this.showToast(okMsg), fail); return true; }
+    } catch (e) {}
+    fail(); return false;
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this._raf);
+    [this._tt, this._ct, this._warmT, this._cool, this._s1, this._s2, this._s3, this._at, this._zt, this._mt].forEach((t) => clearTimeout(t));
+    if (this._vpEl && this._wheelFn) this._vpEl.removeEventListener('wheel', this._wheelFn);
+  }
+
+  snap() {
+    const st = this.s();
+    this._last = { tab: st.tab, filter: st.filter, scanPhase: st.scanPhase, scanId: st.scanId, sceneKey: this.props.sceneKey, resetKey: this.props.resetKey };
+  }
+
+  componentDidUpdate() {
+    // The runtime passes only the host's previous props, so compare against our own snapshot.
+    const last = this._last || {};
+    this.snap();
+    if (last.resetKey !== undefined && this.props.resetKey !== last.resetKey) {
+      this.clearScan();
+      this.setState(Object.assign(this.defs(), this.scenePatch('map', this.defs())));
+      this.resetCar();
+      return;
+    }
+    if (last.sceneKey !== undefined && this.props.sceneKey !== last.sceneKey) {
+      this.clearScan();
+      this._views = {};
+      this.setState(Object.assign(this.defs(), this.scenePatch(this.props.scene || 'map', this.defs()), { night: this.s().night }));
+      this.resetCar();
+      return;
+    }
+    const cur = this.s();
+    if (last.tab !== undefined && cur.tab !== last.tab) this.emit({ type: 'tab', tab: cur.tab });
+    if (last.filter !== undefined && cur.filter !== last.filter) this.resetCar();
+    const camNow = cur.tab === 'scan' && cur.scanPhase === 'camera';
+    const camBefore = last.tab === 'scan' && last.scanPhase === 'camera' && last.scanId === cur.scanId;
+    if (camNow && cur.scanAuto && (!camBefore || !this._scanArmed)) this.armScan();
+    if (cur.tab !== 'scan') this.clearScan();
+  }
+
+
+  emit(evt) { if (typeof this.props.emit === 'function') this.props.emit(evt); }
+
+  base() {
+    const R = (o) => Object.assign({ code: '', codeNote: '', venue: null, corr: null, level: 0, indoorDir: '', hoursNote: '' }, o);
+    const D = (o, c) => [[o, c], [o, c], [o, c], [o, c], [o, c], [o, c], [o, c]];
+    const MALL = [[11, 18], [10, 20], [10, 20], [10, 20], [10, 20], [10, 21], [10, 21]];
+    return [
+      R({ id: 'jc-food', order: 3, cats: ['mall'], pat: 'mall', busyF: 1.1, name: 'Maple Ridge Food Court Restroom (Level 2)', short: 'Food Court Restroom', area: 'Maple Ridge Mall · Level 2 · Food court, by Juniper', address: 'Demo location, Iowa', mapName: 'Maple Ridge Food Court Restroom (Level 2)', score: 4.8, status: 'alert', line: 'Out of paper towels • Reported 3m ago', cleaned: '1h 12m ago', eta: '3 min walk', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1], venue: [236, 268], level: 2, hrs: MALL, indoorDir: 'Inside: go up to Level 2. The restrooms are in the food court, by Juniper.' }),
+      R({ id: 'jc-l2', order: 1, cats: ['mall'], pat: 'mall', busyF: 0.6, name: 'Maple Ridge Restrooms · Level 1 (by Pixel & Co.)', short: 'Level 1 Restrooms', area: 'Maple Ridge Mall · Level 1 · by Pixel & Co.', address: 'Demo location, Iowa', mapName: 'Maple Ridge Restrooms · Level 1 (by Pixel & Co.)', score: 9.6, status: 'verified', line: 'Verified Clean • Cleaned 9m ago • 1 min walk', cleaned: '9m ago', eta: '1 min walk', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1], venue: [206, 356], level: 1, hrs: MALL, indoorDir: 'Inside: Level 1, by Pixel & Co., on the walk toward the former playground, Summit and Toybox.' }),
+      R({ id: 'place-1', order: 2, cats: ['mall', 'store'], pat: 'mall', busyF: 0.55, name: 'Harlow (Maple Ridge Level 2)', short: 'Harlow · Level 2', area: 'Maple Ridge Mall · Level 2', address: 'Demo location, Iowa', mapName: 'Harlow (Maple Ridge Level 2)', score: 9.8, status: 'verified', line: 'Spotless • Cleaned 6m ago • 2 min walk', cleaned: '6m ago', eta: '2 min walk', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1], venue: [110, 214], level: 2, hrs: MALL, indoorDir: 'Inside: Harlow, Level 2.' }),
+      R({ id: 'place-2', hrs: 'h24', order: 4, cats: ['rest'], pat: 'travel', busyF: 0.7, name: 'I-80 Eastbound Rest Area', short: 'I-80 EB Rest Area', area: 'Fairview · I-80', address: 'Demo location, Iowa', mapName: 'I-80 Eastbound Rest Area', score: 9.6, status: 'verified', line: 'Verified Clean • Cleaned 4m ago', cleaned: '4m ago', eta: 'On I-80 EB', indoor: false, noPurchase: true, route: true, am: [1, 1, 1, 1], corr: [160, 330] }),
+      R({ id: 'place-3', hrs: [[10, 19], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21]], order: 5, cats: ['store'], pat: 'store', busyF: 0.8, name: 'Northfork Outfitters (River Bluffs)', short: 'Northfork Outfitters', area: 'River Bluffs · near I-80', address: 'Demo location, Iowa', mapName: 'Northfork Outfitters (River Bluffs)', score: 9.3, status: 'verified', line: 'Verified Clean • Free Entry, Family Room', cleaned: '18m ago', eta: 'Off I-29 / I-80', indoor: true, noPurchase: true, route: true, am: [1, 0, 1, 1], corr: [88, 352] }),
+      R({ id: 'place-4', hrs: D(10, 21), hoursNote: 'Hours vary by store.', order: 6, cats: ['mall', 'store'], pat: 'mall', busyF: 0.9, name: 'Crossroads Shopping Center', short: 'Crossroads Center', area: 'River Bluffs · near I-80', address: 'Demo location, Iowa', mapName: 'Crossroads Shopping Center', score: 8.1, status: 'community', line: 'Community Rated • Door Code', cleaned: 'No janitor feed yet', eta: 'Off I-29', code: '4821', codeNote: 'Confirmed working 12m ago', indoor: true, noPurchase: false, route: true, am: [0, 0, 0, 1], corr: [122, 410] }),
+      R({ id: 'place-5', hrs: D(6, 23), order: 8, cats: ['grocery', 'restaurant'], pat: 'grocery', busyF: 0.85, name: 'Greenleaf Market (Broadway)', short: 'Greenleaf Market', area: 'River Bluffs · near I-80', address: 'Demo location, Iowa', mapName: 'Greenleaf Market (Broadway)', score: 9.1, status: 'verified', line: 'Verified Clean • Baby Changing', cleaned: '22m ago', eta: 'W Broadway', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1], corr: [122, 228] }),
+      R({ id: 'place-6', hrs: 'h24', order: 7, cats: ['travel', 'gas', 'fastfood'], pat: 'travel', busyF: 0.9, name: 'Longhaul Travel Center (I-80)', short: 'Longhaul Travel Center', area: 'River Bluffs · near I-80', address: 'Demo location, Iowa', mapName: 'Longhaul Travel Center (I-80)', score: 9.4, status: 'verified', line: 'Verified Clean • Cleaned 11m ago', cleaned: '11m ago', eta: 'I-80 / I-29 Exit 1B', indoor: true, noPurchase: true, route: true, am: [1, 1, 0, 1], corr: [68, 262] }),
+      R({ id: 'place-7', hrs: D(5, 20.5), order: 3, cats: ['coffee'], pat: 'coffee', busyF: 1.0, name: 'Second Cup Coffee (Civic Pkwy)', short: 'Second Cup Coffee', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Second Cup Coffee (Civic Pkwy)', score: 5.2, status: 'alert', line: 'Needs Attention • Door Code', cleaned: '2h 5m ago', eta: '4 min drive', code: '1904', codeNote: 'Confirmed working 31m ago', indoor: true, noPurchase: false, route: false, am: [0, 0, 1, 1], corr: [342, 290] }),
+      R({ id: 'place-8', hrs: 'h24', order: 20, cats: ['travel', 'gas', 'restaurant', 'store'], pat: 'travel', busyF: 1.0, name: 'Prairie Truck Plaza', short: 'Prairie Truck Plaza', area: 'Iowa · off I-80', address: 'Demo location, Iowa', mapName: 'Prairie Truck Plaza', score: 9.5, status: 'verified', line: 'Verified Clean • Open 24/7 • Showers', cleaned: '9m ago', eta: 'Off I-80', indoor: true, noPurchase: true, route: true, am: [1, 1, 1, 1] }),
+      R({ id: 'place-9', hrs: D(5, 24), order: 9, cats: ['gas', 'fastfood'], pat: 'gas', busyF: 0.8, name: 'QuickFuel (Oak Rd)', short: 'QuickFuel', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'QuickFuel (Oak Rd)', score: 8.6, status: 'community', line: 'Community Rated • Single-stall', cleaned: 'No janitor feed yet', eta: '6 min drive', indoor: true, noPurchase: false, route: false, am: [0, 0, 0, 1] }),
+      R({ id: 'place-10', hrs: [[10, 18], [8, 20], [8, 20], [8, 20], [8, 20], [8, 20], [9, 18]], hoursNote: 'Pharmacy hours. The store may stay open later.', order: 10, cats: ['pharmacy', 'store'], pat: 'pharmacy', busyF: 0.7, name: 'Corner Pharmacy (Civic Pkwy)', short: 'Corner Pharmacy', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Corner Pharmacy (Civic Pkwy)', score: 8.4, status: 'community', line: 'Community Rated • Ask staff for key', cleaned: 'No janitor feed yet', eta: '7 min drive', indoor: true, noPurchase: false, route: false, am: [0, 0, 0, 1] }),
+      R({ id: 'place-11', hrs: D(8, 22), hoursNote: 'Follows store hours.', order: 13, cats: ['pharmacy', 'store'], pat: 'pharmacy', busyF: 0.6, name: 'Wellspring Pharmacy (Civic Pkwy)', short: 'Wellspring Pharmacy', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Wellspring Pharmacy (Civic Pkwy)', score: 8.7, status: 'community', line: 'Community Rated • Store restrooms by guest services', cleaned: 'No janitor feed yet', eta: '5 min drive', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1] }),
+      R({ id: 'library', hrs: [[14, 17], [9, 21], [9, 21], [9, 21], [9, 21], [9, 18], [9, 17]], order: 11, cats: ['library'], pat: 'library', busyF: 0.7, name: 'Westbrook Public Library', short: 'Westbrook Library', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Westbrook Public Library', score: 9.2, status: 'verified', line: 'Verified Clean • Free, open to all', cleaned: '27m ago', eta: '8 min drive', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1] }),
+      R({ id: 'cityhall', hrs: [null, [8, 17], [8, 17], [8, 17], [8, 17], [8, 17], null], order: 12, cats: ['cityhall'], pat: 'cityhall', busyF: 0.6, name: 'Westbrook City Hall', short: 'Westbrook City Hall', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Westbrook City Hall', score: 8.8, status: 'verified', line: 'Verified Clean • Open weekdays 8–5', cleaned: '40m ago', eta: '8 min drive', indoor: true, noPurchase: true, route: false, am: [1, 1, 0, 1] }),
+      R({ id: 'park', hrs: D(6, 24), hoursNote: 'Park hours. Restrooms open Apr 15 – Oct 15.', order: 14, cats: ['park', 'porta'], pat: 'park', busyF: 0.9, name: 'Cottonwood Park', short: 'Cottonwood Park', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Cottonwood Park', score: 6.9, status: 'community', line: 'Community Rated • Park restrooms Apr 15 – Oct 15', cleaned: 'Seasonal service', eta: '12 min drive', indoor: false, noPurchase: true, route: false, am: [1, 0, 0, 1] }),
+      R({ id: 'place-15', hrs: [[12, 18], [12, 21], [12, 21], [12, 21], [12, 21], [12, 21], [11, 19]], order: 15, cats: ['mall', 'store'], pat: 'mall', busyF: 0.75, name: 'Eastgate Mall', short: 'Eastgate Mall', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Eastgate Mall', score: 8.9, status: 'verified', line: 'Verified Clean • Family restroom', cleaned: '15m ago', eta: '10 min drive', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1] }),
+      R({ id: 'place-16', hrs: 'h24', hoursNote: 'Lobby restroom for guests and visitors.', order: 16, cats: ['place-16'], pat: 'place-16', busyF: 0.6, name: 'Lantern Inn Westbrook (Lobby)', short: 'Lantern Inn', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Lantern Inn Westbrook (Lobby)', score: 9.0, status: 'verified', line: 'Verified Clean • Lobby restroom', cleaned: '20m ago', eta: '5 min walk', indoor: true, noPurchase: false, route: false, am: [0, 1, 0, 1] }),
+      R({ id: 'place-17', hrs: D(5, 23), order: 17, cats: ['fastfood', 'restaurant'], pat: 'fastfood', busyF: 0.95, name: 'Big Sky Burgers (30th Ave)', short: 'Big Sky Burgers', area: 'River Bluffs · near I-80', address: 'Demo location, Iowa', mapName: 'Big Sky Burgers (30th Ave)', score: 7.8, status: 'community', line: 'Community Rated • Door Code', cleaned: 'No janitor feed yet', eta: 'River Bluffs', code: '3317', codeNote: 'Confirmed working 1h ago', indoor: true, noPurchase: false, route: true, am: [0, 1, 1, 1] }),
+      R({ id: 'airport', hrs: D(4, 24), hoursNote: 'Terminal hours follow the flight schedule.', order: 18, cats: ['airport'], pat: 'airport', busyF: 0.85, name: 'Westbrook Regional Airport', short: 'Westbrook Airport', area: 'Westbrook · Civic district', address: 'Demo location, Iowa', mapName: 'Westbrook Regional Airport', score: 9.0, status: 'verified', line: 'Verified Clean • Before and after security', cleaned: '8m ago', eta: '20 min drive', indoor: true, noPurchase: true, route: false, am: [1, 1, 1, 1] }),
+      R({ id: 'place-19', hrs: 'trains', order: 19, cats: ['train'], pat: 'train', busyF: 1.0, name: 'Elmwood Train Station', short: 'Elmwood Station', area: 'Elmwood · Depot Street', address: 'Demo location, Iowa', mapName: 'Elmwood Train Station', score: 7.4, status: 'community', line: 'Community Rated • Open around train times', cleaned: 'No janitor feed yet', eta: '50 min drive', indoor: true, noPurchase: true, route: false, am: [1, 0, 0, 1] })
+    ];
+  }
+
+  catDefs() {
+    return [
+      { id: 'store', label: 'Stores', words: 'store shop retail' },
+      { id: 'restaurant', label: 'Restaurants', words: 'restaurant food dining eat' },
+      { id: 'fastfood', label: 'Fast food', words: 'fast food burger drive thru' },
+      { id: 'coffee', label: 'Coffee shops', words: 'coffee cafe espresso' },
+      { id: 'gas', label: 'Gas stations', words: 'gas fuel station convenience' },
+      { id: 'travel', label: 'Travel centers', words: 'travel center truck stop truckstop mega gas showers' },
+      { id: 'rest', label: 'Rest areas', words: 'rest area stop highway interstate' },
+      { id: 'porta', label: 'Porta potties', words: 'porta potty potties portable toilet john' },
+      { id: 'grocery', label: 'Grocery', words: 'grocery supermarket market' },
+      { id: 'pharmacy', label: 'Pharmacies', words: 'pharmacy drugstore drug' },
+      { id: 'library', label: 'Libraries', words: 'library public community' },
+      { id: 'cityhall', label: 'City halls', words: 'city hall civic government community' },
+      { id: 'park', label: 'Parks', words: 'park outdoor trail public' },
+      { id: 'place-16', label: 'Hotels', words: 'hotel lobby motel inn' },
+      { id: 'mall', label: 'Malls', words: 'mall shopping center' },
+      { id: 'airport', label: 'Airports', words: 'airport terminal flight' },
+      { id: 'train', label: 'Train stations', words: 'train station amtrak rail' }
+    ];
+  }
+
+  patterns() {
+    return {
+      travel: [30, 40, 50, 55, 60, 70, 80, 75, 65, 60, 70, 75, 65, 55, 45, 40, 35, 30],
+      gas: [35, 50, 45, 40, 45, 60, 65, 55, 50, 60, 70, 65, 50, 40, 30, 25, 20, 15],
+      coffee: [55, 85, 90, 70, 50, 40, 45, 40, 35, 40, 35, 25, 15, 8, 0, 0, 0, 0],
+      fastfood: [15, 30, 35, 30, 45, 85, 90, 55, 40, 45, 70, 80, 60, 40, 30, 20, 15, 10],
+      mall: [0, 0, 0, 0, 25, 45, 60, 70, 75, 80, 70, 60, 55, 40, 20, 0, 0, 0],
+      store: [0, 10, 20, 30, 40, 50, 55, 60, 60, 65, 70, 60, 45, 30, 15, 0, 0, 0],
+      grocery: [10, 20, 30, 35, 40, 50, 55, 50, 50, 60, 75, 80, 65, 45, 30, 15, 0, 0],
+      pharmacy: [0, 0, 20, 30, 35, 40, 45, 40, 40, 45, 60, 65, 50, 30, 15, 0, 0, 0],
+      library: [0, 0, 0, 20, 35, 40, 45, 50, 55, 55, 50, 40, 30, 15, 0, 0, 0, 0],
+      cityhall: [0, 0, 15, 30, 40, 45, 50, 40, 35, 30, 15, 0, 0, 0, 0, 0, 0, 0],
+      park: [5, 10, 15, 20, 30, 45, 55, 65, 70, 70, 60, 50, 35, 20, 10, 0, 0, 0],
+      hotel: [40, 60, 55, 30, 20, 20, 20, 20, 25, 30, 35, 30, 30, 25, 20, 15, 10, 5],
+      airport: [70, 85, 80, 60, 50, 55, 60, 55, 50, 55, 65, 75, 70, 60, 45, 30, 20, 10],
+      train: [0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 30, 60, 80, 40, 10, 0, 0, 0]
+    };
+  }
+
+  fmtH(x) {
+    if (x === 24 || x === 0) return 'midnight';
+    if (x === 12) return 'noon';
+    const hh = Math.floor(x); const mm = Math.round((x - hh) * 60);
+    return (hh % 12 || 12) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + (hh < 12 ? ' am' : ' pm');
+  }
+  openState(l) {
+    const h = l.hrs;
+    if (h === 'h24') return { open: true, label: 'Open 24 hours', next: '', cls: 't-verified' };
+    if (!Array.isArray(h)) return { open: null, label: 'Open around train times', next: 'See train schedule', cls: 't-community' };
+    const d = new Date(); const day = d.getDay(); const t = d.getHours() + d.getMinutes() / 60;
+    const today = h[day];
+    if (today && t >= today[0] && t < today[1]) return { open: true, label: 'Open now', next: 'Closes ' + this.fmtH(today[1]), cls: 't-verified' };
+    if (today && t < today[0]) return { open: false, label: 'Closed now', next: 'Opens ' + this.fmtH(today[0]), cls: 't-community' };
+    const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    for (let i = 1; i <= 7; i++) {
+      const nd = (day + i) % 7;
+      if (h[nd]) return { open: false, label: 'Closed now', next: 'Opens ' + (i === 1 ? 'tomorrow ' : names[nd] + ' ') + this.fmtH(h[nd][0]), cls: 't-community' };
+    }
+    return { open: false, label: 'Closed', next: '', cls: 't-community' };
+  }
+  weekOf(l) {
+    const h = l.hrs; const today = new Date().getDay();
+    const order = [1, 2, 3, 4, 5, 6, 0]; const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return order.map((d) => {
+      let txt;
+      if (h === 'h24') txt = 'Open 24 hours';
+      else if (!Array.isArray(h)) txt = 'Around train times';
+      else txt = h[d] ? this.fmtH(h[d][0]) + ' – ' + this.fmtH(h[d][1]) : 'Closed';
+      return { day: names[d], hours: txt, cls: d === today ? 'wk-today' : 'wk' };
+    });
+  }
+
+  busyOf(l) {
+    const P = this.patterns();
+    const hours = (P[l.pat] || P.store).map((v) => Math.round(Math.min(100, v * (l.busyF || 1))));
+    const hr = new Date().getHours();
+    const idx = Math.max(0, Math.min(17, hr - 6));
+    const os = this.openState(l);
+    let now = hr < 6 ? Math.round(hours[0] * 0.4) : hours[idx];
+    let label; let cls; let pill;
+    if (os.open === false) { label = 'Closed · ' + os.next; cls = 't-community'; pill = 'pill-community'; now = 100; }
+    else if (now < 35) { label = 'Not busy · No wait'; cls = 'busy-low'; pill = 'pill-verified'; }
+    else if (now < 65) { label = 'A little busy · ~2 min wait'; cls = 'busy-mid'; pill = 'pill-alert'; }
+    else { label = 'Busy · ~5 min wait'; cls = 'busy-high'; pill = 'pill-busy'; }
+    let peakI = 0; hours.forEach((v, i) => { if (v > hours[peakI]) peakI = i; });
+    const h = peakI + 6; const peakLabel = (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
+    return {
+      now: now, quiet: now < 35, label: label, cls: cls, pill: pill,
+      peak: 'Usually busiest around ' + peakLabel + '.',
+      bars: hours.map((v, i) => ({ h: Math.max(3, Math.round(v * 0.52)), cls: (hr >= 6 && i === idx) ? 'hbar-now' : '' })),
+      aria: 'Typical busyness from 6 am to 11 pm. Right now: ' + label + '. Usually busiest around ' + peakLabel + '.'
+    };
+  }
+
+  loc(id, s) {
+    const list = this.base();
+    const b = list.find((l) => l.id === id) || list[0];
+    return Object.assign({}, b, (s.locs || {})[b.id] || {});
+  }
+
+  scenePatch(name, st) {
+    const p = this.scenePatchRaw(name, st);
+    if (!('searchOpen' in p)) p.searchOpen = false;
+    return p;
+  }
+
+  scenePatchRaw(name, st) {
+    const blankScan = { rating: null, tags: [], ratingSent: false, pinged: null, pingSel: [] };
+    const blankForm = { name: '', email: '', pw: '', pw2: '', roles: [], notify: true };
+    switch (name) {
+      case 'venue': return { tab: 'map', zoom: 'venue', zoomAnim: '', filter: 'all', selected: null, flashId: null, level: 1 };
+      case 'search': return { tab: 'map', searchOpen: true, q: '', cat: '', selected: null };
+      case 'search-cat': return { tab: 'map', searchOpen: true, q: '', cat: 'travel', selected: null };
+      case 'route': return { tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'route', selected: null };
+      case 'us': return { tab: 'map', zoom: 'us', zoomAnim: '', filter: 'all', selected: null };
+      case 'detail': return { tab: 'map', zoom: 'venue', zoomAnim: '', filter: 'all', selected: 'jc-l2', revealed: false, accOpen: false, level: 1, hoursOpen: true };
+      case 'vault': return { tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'all', selected: 'place-4', revealed: false, copied: false };
+      case 'vault-open': return { tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'all', selected: 'place-4', revealed: true, accOpen: true };
+      case 'scan': return Object.assign({ tab: 'scan', scanId: 'jc-food', selected: null, scanPhase: 'camera', scanAuto: true }, blankScan);
+      case 'scan-camera': return Object.assign({ tab: 'scan', scanId: 'jc-food', selected: null, scanPhase: 'camera', scanAuto: 'loop' }, blankScan);
+      case 'scan-rated': return Object.assign({ tab: 'scan', scanId: 'jc-food', selected: null, scanPhase: 'form' }, blankScan, { rating: 'spotless', tags: ['Well Stocked', 'Fresh Smell'] });
+      case 'scan-pinged': return Object.assign({ tab: 'scan', scanId: 'jc-food', selected: null, scanPhase: 'form' }, blankScan, this.pingPatch(Object.assign({}, st, { scanId: 'jc-food' }), ['Spill / Accident', 'Out of Toilet Paper']));
+      case 'portal-crew': return Object.assign({ tab: 'portal', selected: null, portalView: 'crew', jobOpen: null }, this.demoPings(st), { pinged: null, flashId: null });
+      case 'portal': return Object.assign({ tab: 'portal', selected: null, portalView: 'manager', jobOpen: null }, this.demoPings(st), { pinged: null, flashId: null });
+      case 'portal-job': {
+        let w = Object.assign({}, st, { t: this.t0() - 60000 });
+        w = Object.assign(w, this.demoPings(w));
+        w = Object.assign(w, this.acceptPatch(w, 'q0', this.t0() - 30000));
+        w = Object.assign(w, this.arrivePatch(w, 'q0', this.t0()));
+        w = Object.assign(w, this.checkPatch(w, 'q0', w.queue[0].items.find((it) => it.issue === 'Spill / Accident').k, this.t0()));
+        return Object.assign(w, { tab: 'portal', selected: null, pinged: null, flashId: null, scanPhase: 'form', portalView: 'crew', jobOpen: 'q0' });
+      }
+      case 'portal-resolved': {
+        let w = Object.assign({}, st);
+        w = Object.assign(w, this.demoPings(w));
+        w = Object.assign(w, this.acceptPatch(w, 'q0', this.t0() + 60000));
+        w = Object.assign(w, this.arrivePatch(w, 'q0', this.t0() + 300000));
+        w = Object.assign(w, this.completePatch(w, 'q0', this.t0() + 720000));
+        return Object.assign(w, { tab: 'portal', selected: null, pinged: null, scanPhase: 'form', portalView: 'crew', jobOpen: null });
+      }
+      case 'signup': return { tab: 'account', auth: 'signup', signStep: 1, dir: 'fwd', errs: {}, form: blankForm, showPw: false, selected: null };
+      case 'signup-password': return { tab: 'account', auth: 'signup', signStep: 2, dir: 'fwd', errs: {}, showPw: false, selected: null, form: { name: 'Jordan Avery', email: 'jordan@example.com', pw: 'Clean2026', pw2: '', roles: [], notify: true } };
+      case 'signin-error': return { tab: 'account', auth: 'signin', account: null, siEmail: 'jordan@example.com', siPw: 'password1', siErr: true, shakeN: 1, showPw: false, selected: null };
+      case 'profile': return { tab: 'account', auth: 'done', selected: null, account: { name: 'Jordan Avery', email: 'jordan@example.com', pw: 'LooKey1!', roles: ['Road-tripping', 'Parent with kids'], notify: true }, checkins: 3 };
+      default: return { tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'all', selected: null };
+    }
+  }
+
+  t0() { if (!this._t0) this._t0 = Date.now(); return this._t0; }
+
+  clock(ms) {
+    const d = new Date(ms); const h = d.getHours(); const m = d.getMinutes();
+    return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm');
+  }
+
+  setJob(st, qid, fn) {
+    return (st.queue || []).map((j) => (j.id === qid ? fn(j) : j));
+  }
+
+  locLine(st, id, line, extra) {
+    const locs = Object.assign({}, st.locs);
+    locs[id] = Object.assign({}, locs[id], { line: line }, extra || {});
+    return locs;
+  }
+
+  spots() {
+    return [['Stall 07', 'stall-07', 'inside the stall door'], ['Urinal 2', 'urinal-2', 'above the urinals'], ['Sinks', 'sinks', 'by the mirror'], ['Entrance', 'entrance', 'by the door']];
+  }
+
+  pingPatch(st, issues) {
+    const id = st.scanId;
+    const spot = st.scanSpot || 'Stall 07';
+    const now = st.t || Date.now();
+    let seq = st.seq;
+    let queue = (st.queue || []).slice();
+    const job = queue.find((j) => j.locId === id);
+    const items = job ? job.items.slice() : [];
+    issues.forEach((issue) => {
+      const i = items.findIndex((it) => it.issue === issue && it.spot === spot && !it.done);
+      if (i >= 0) items[i] = Object.assign({}, items[i], { n: items[i].n + 1, when: 'Just now' });
+      else items.push({ k: 'i' + (seq++), issue: issue, spot: spot, when: 'Just now', source: 'QR ' + this.spots().find((x) => x[0] === spot)[2], n: 1, done: false });
+    });
+    const ev = job
+      ? { t: now, label: issues.length + (issues.length === 1 ? ' problem added' : ' problems added'), detail: spot + ' QR · ' + issues.join(', ') }
+      : { t: now, label: 'Reported', detail: spot + ' QR · ' + issues.join(', ') };
+    if (job) queue = queue.map((j) => (j.id === job.id ? Object.assign({}, j, { items: items, events: j.events.concat([ev]) }) : j));
+    else queue.push({ id: 'q' + seq, ref: '#' + (1042 + (st.jobN || 1)), locId: id, status: 'new', reportedAt: now, items: items, events: [ev] });
+    if (!job) seq++;
+    const locs = Object.assign({}, st.locs);
+    locs[id] = Object.assign({}, locs[id], { status: 'alert', line: 'Cleaning Alert Sent • Just now', pingedIssue: issues.join(', '), pingedSpot: spot });
+    return { locs: locs, queue: queue, seq: seq, jobN: (st.jobN || 1) + (job ? 0 : 1), pinged: issues, pingMerged: !!job, pingSel: [], flashId: id };
+  }
+
+  demoPings(st) {
+    let w = Object.assign({}, st, { scanId: 'jc-food', scanSpot: 'Urinal 2' });
+    w = Object.assign(w, this.pingPatch(w, ['Spill / Accident']));
+    w = Object.assign(w, { scanSpot: 'Stall 07' });
+    w = Object.assign(w, this.pingPatch(w, ['Out of Toilet Paper']));
+    return { locs: w.locs, queue: w.queue, seq: w.seq, jobN: w.jobN, scanId: 'jc-food', scanSpot: 'Stall 07' };
+  }
+
+  acceptPatch(st, qid, now) {
+    const job = (st.queue || []).find((q) => q.id === qid);
+    if (!job || job.status !== 'new') return {};
+    return {
+      queue: this.setJob(st, qid, (j) => Object.assign({}, j, { status: 'enroute', acceptedAt: now, events: j.events.concat([{ t: now, label: 'Accepted by Marcus T.', detail: 'On the way to the restroom' }]) })),
+      locs: this.locLine(st, job.locId, 'Crew on the way')
+    };
+  }
+
+  arrivePatch(st, qid, now) {
+    const job = (st.queue || []).find((q) => q.id === qid);
+    if (!job || job.status !== 'enroute') return {};
+    return {
+      queue: this.setJob(st, qid, (j) => Object.assign({}, j, { status: 'working', startedAt: now, events: j.events.concat([{ t: now, label: 'Arrived · in progress', detail: 'Marcus T. started cleaning' }]) })),
+      locs: this.locLine(st, job.locId, 'Cleaning in progress')
+    };
+  }
+
+  checkPatch(st, qid, k, now) {
+    const lab = (x) => x.issue + (x.spot ? ' · ' + x.spot : '');
+    const job = (st.queue || []).find((q) => q.id === qid);
+    if (!job) return {};
+    const it = job.items.find((x) => x.k === k);
+    const done = !it.done;
+    const events = done
+      ? job.events.concat([{ t: now, label: 'Checked off', detail: lab(it) }])
+      : job.events.filter((e) => !(e.label === 'Checked off' && e.detail === lab(it)));
+    return { queue: this.setJob(st, qid, (j) => Object.assign({}, j, { events: events, items: j.items.map((x) => (x.k === k ? Object.assign({}, x, { done: done }) : x)) })) };
+  }
+
+  completePatch(st, qid, now) {
+    const job = (st.queue || []).find((q) => q.id === qid);
+    if (!job) return {};
+    const id = job.locId;
+    const L = this.loc(id, st);
+    const left = job.items.filter((it) => !it.done).map((it) => it.issue + (it.spot ? ' · ' + it.spot : ''));
+    const events = job.events.slice();
+    if (left.length) events.push({ t: now, label: 'Checked off', detail: left.join(', ') });
+    events.push({ t: now, label: 'Completed', detail: job.items.length + ' of ' + job.items.length + ' done · pin back to green' });
+    const doneJob = Object.assign({}, job, { status: 'done', doneAt: now, events: events, items: job.items.map((it) => Object.assign({}, it, { done: true })) });
+    const locs = Object.assign({}, st.locs);
+    locs[id] = Object.assign({}, locs[id], { status: 'verified', line: 'Just Cleaned • 1m ago', cleaned: '1m ago', score: Math.max(L.score, 9.4), justCleaned: true, pingedIssue: null });
+    return {
+      locs: locs, queue: st.queue.filter((q) => q.id !== qid),
+      resolved: [doneJob].concat(st.resolved || []).slice(0, 4),
+      flashId: id, pinged: st.scanId === id ? null : st.pinged
+    };
+  }
+
+  jobAct(qid, kind, k) {
+    const s = this.s();
+    const job = s.queue.find((q) => q.id === qid);
+    if (!job) return;
+    const L = this.loc(job.locId, s);
+    const now = Date.now();
+    if (kind === 'accept') {
+      this.setState(this.acceptPatch(s, qid, now));
+      this.emit({ type: 'log', text: 'Crew accepted ' + job.ref + ': ' + L.short });
+      this.showToast('Accepted. Manager sees "On the way".');
+    } else if (kind === 'arrive') {
+      this.setState(this.arrivePatch(s, qid, now));
+      this.emit({ type: 'log', text: job.ref + ' in progress at ' + L.short });
+      this.showToast('In progress. Check items off as you go.');
+    } else if (kind === 'check') {
+      if (job.status !== 'working') { this.showToast(job.status === 'new' ? 'Accept the job first.' : 'Tap "I\'m here" to start the job.'); return; }
+      this.setState(this.checkPatch(s, qid, k, now));
+    } else if (kind === 'all') {
+      let w = s;
+      job.items.filter((it) => !it.done).forEach((it) => { w = Object.assign({}, w, this.checkPatch(w, qid, it.k, now)); });
+      this.setState({ queue: w.queue });
+      this.showToast('All items checked. Confirm to close the job.');
+    } else if (kind === 'confirm') {
+      if (job.status !== 'working' || !job.items.every((it) => it.done)) return;
+      this.complete(s, qid);
+    }
+  }
+
+  complete(st, qid) {
+    const job = st.queue.find((q) => q.id === qid);
+    const L = this.loc(job.locId, st);
+    this.setState(this.completePatch(st, qid, Date.now()));
+    this.emit({ type: 'log', text: job.ref + ' completed: ' + L.short + '. Pin back to emerald.' });
+    this.showToast('Completed. ' + L.short + ' is back to green.');
+  }
+
+  showToast(text) {
+    this.setState({ toast: text });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: '' }), 2200);
+  }
+
+  isNight() { return typeof this.props.night === 'boolean' ? this.props.night : this.s().night; }
+
+  toggleNight() {
+    if (typeof this.props.toggleNight === 'function') { this.props.toggleNight(); return; }
+    this.setState({ night: !this.s().night, switching: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ switching: false })));
+  }
+
+  setZoom(z, extra) {
+    this._views = Object.assign({}, this._views); this._views[z] = { z: 1, tx: 0, ty: 0 };
+    const s = this.s();
+    const rank = { venue: 0, corridor: 1, us: 2 };
+    const anim = z === s.zoom ? s.zoomAnim : (rank[z] < rank[s.zoom] ? 'zoom-in' : 'zoom-out');
+    this.setState(Object.assign({ zoom: z, zoomAnim: anim, selected: null }, extra || {}));
+  }
+
+  open(id, extra) {
+    if (this._dragEnd && performance.now() - this._dragEnd < 260) return;
+    if (this._panEnd && performance.now() - this._panEnd < 260) return;
+    const s = this.s();
+    const L = this.loc(id, s);
+    let zoom = s.zoom;
+    if (L.venue || L.corr) {
+      if (zoom === 'us') zoom = L.venue ? 'venue' : 'corridor';
+      if (zoom === 'venue' && !L.venue) zoom = 'corridor';
+      if (zoom === 'corridor' && !L.corr) zoom = 'venue';
+    }
+    const rank = { venue: 0, corridor: 1, us: 2 };
+    const anim = zoom === s.zoom ? s.zoomAnim : (rank[zoom] < rank[s.zoom] ? 'zoom-in' : 'zoom-out');
+    if (zoom !== s.zoom) { this._views = Object.assign({}, this._views); this._views[zoom] = { z: 1, tx: 0, ty: 0 }; }
+    this.setState(Object.assign({ tab: 'map', zoom: zoom, zoomAnim: anim, selected: id, revealed: false, copied: false, accOpen: false, tipId: 0, searchOpen: false, navOpen: false, hoursOpen: false }, L.level ? { level: L.level } : {}, extra || {}));
+  }
+
+  startScan(id) {
+    this.setState({ tab: 'scan', scanId: id, selected: null, rating: null, tags: [], ratingSent: false, pinged: null, pingSel: [], scanPhase: 'camera', scanAuto: true, flash: false });
+  }
+
+  togglePing(issue) {
+    const sel = this.s().pingSel || [];
+    this.setState({ pingSel: sel.indexOf(issue) >= 0 ? sel.filter((x) => x !== issue) : sel.concat([issue]) });
+  }
+
+  sendPing() {
+    const s = this.s();
+    const order = ['Spill / Accident', 'Out of Order', 'Out of Toilet Paper', 'No Paper Towels', 'No Hand Soap', 'Needs Cleaning'];
+    const issues = order.filter((x) => (s.pingSel || []).indexOf(x) >= 0);
+    if (!issues.length) return;
+    const L = this.loc(s.scanId, s);
+    const patch = this.pingPatch(s, issues);
+    this.setState(Object.assign(patch, { checkins: s.checkins + 1 }));
+    this.emit({ type: 'log', text: 'Alert: ' + issues.join(' + ') + ' → ' + L.short + (patch.pingMerged ? ' (added to the open job)' : '') + '. Pin flipped to amber.' });
+  }
+
+
+  /* Map zoom and pan: transform on one layer, pins counter-scaled so they stay tappable */
+  vp() {
+    const l = this.s().zoom;
+    this._views = this._views || {};
+    if (!this._views[l]) this._views[l] = { z: 1, tx: 0, ty: 0 };
+    return this._views[l];
+  }
+  applyView(anim) {
+    const el = this._zel; if (!el) return;
+    const v = this.vp();
+    if (anim) { el.classList.add('zanim'); clearTimeout(this._zt); this._zt = setTimeout(() => { if (this._zel) this._zel.classList.remove('zanim'); }, 380); }
+    el.style.transform = 'translate3d(' + v.tx.toFixed(2) + 'px,' + v.ty.toFixed(2) + 'px,0) scale(' + v.z.toFixed(4) + ')';
+    el.style.setProperty('--iz', String(1 / v.z));
+  }
+  clampView(v) {
+    const W = 390; const H = 556; const CH = 620;
+    v.tx = Math.min(0, Math.max(W - W * v.z, v.tx));
+    v.ty = Math.min(0, Math.max(Math.min(0, H - CH * v.z), v.ty));
+  }
+  zoomAt(f, px, py, anim) {
+    if (this._levelLock) return;
+    const s = this.s();
+    const lock = () => { this._levelLock = true; setTimeout(() => { this._levelLock = false; }, 450); };
+    if (s.zoom === 'us') { if (f > 1) { lock(); this.setZoom('corridor'); } return; }
+    const v = this.vp();
+    const z2 = v.z * f;
+    if (z2 < 0.92) { lock(); this.setZoom(s.zoom === 'venue' ? 'corridor' : 'us'); return; }
+    const zc = Math.min(4, Math.max(1, z2));
+    if (s.zoom === 'corridor' && zc >= 3) {
+      const mx = (px - v.tx) / v.z; const my = (py - v.ty) / v.z;
+      if (Math.hypot(mx - 288, my - 378) < 70) { lock(); this.setZoom('venue'); return; }
+    }
+    v.tx = px - (px - v.tx) * (zc / v.z); v.ty = py - (py - v.ty) * (zc / v.z); v.z = zc;
+    this.clampView(v); this.applyView(anim);
+  }
+  local(e) {
+    const el = this._vpEl; if (!el) return { x: 0, y: 0 };
+    const r = el.getBoundingClientRect(); const k = el.offsetWidth / (r.width || 1);
+    return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k };
+  }
+  mapDown(e) {
+    if (this.s().zoom === 'us') return;
+    this._ptrs = this._ptrs || new Map();
+    const p = this.local(e);
+    this._ptrs.set(e.pointerId, p);
+    if (this._ptrs.size === 1) {
+      const v = this.vp();
+      this._pan = { x0: p.x, y0: p.y, tx: v.tx, ty: v.ty, moved: false, id: e.pointerId, el: e.currentTarget };
+    } else if (this._ptrs.size === 2) {
+      const pts = Array.from(this._ptrs.values());
+      this._pinch = { d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1, z0: this.vp().z };
+      if (this._pan) this._pan.moved = true;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+  }
+  mapMove(e) {
+    if (!this._ptrs || !this._ptrs.has(e.pointerId)) return;
+    const p = this.local(e);
+    this._ptrs.set(e.pointerId, p);
+    if (this._ptrs.size >= 2 && this._pinch) {
+      const pts = Array.from(this._ptrs.values());
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const target = this._pinch.z0 * d / this._pinch.d0;
+      this.zoomAt(target / this.vp().z, (pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2, false);
+      return;
+    }
+    const pn = this._pan; if (!pn) return;
+    const dx = p.x - pn.x0; const dy = p.y - pn.y0;
+    if (!pn.moved) { if (Math.hypot(dx, dy) < 6) return; pn.moved = true; try { pn.el.setPointerCapture(pn.id); } catch (err) {} }
+    const v = this.vp(); v.tx = pn.tx + dx; v.ty = pn.ty + dy; this.clampView(v); this.applyView(false);
+  }
+  mapUp(e) {
+    if (this._ptrs) this._ptrs.delete(e.pointerId);
+    if (this._pan && this._pan.moved) this._panEnd = performance.now();
+    if (!this._ptrs || this._ptrs.size === 0) { this._pan = null; this._pinch = null; return; }
+    if (this._ptrs.size === 1) {
+      this._pinch = null;
+      const id = Array.from(this._ptrs.keys())[0]; const p = this._ptrs.get(id); const v = this.vp();
+      this._pan = { x0: p.x, y0: p.y, tx: v.tx, ty: v.ty, moved: true, id: id, el: e.currentTarget };
+    }
+  }
+
+  /* Sideways rows (filter chips, place types): drag with a mouse, scroll wheel moves them sideways */
+  hsDown(e) {
+    if (e.pointerType === 'touch') return;
+    this._hs = { el: e.currentTarget, x0: e.clientX, left: e.currentTarget.scrollLeft, id: e.pointerId, moved: false };
+  }
+  hsMove(e) {
+    const h = this._hs; if (!h || h.id !== e.pointerId) return;
+    const r = h.el.getBoundingClientRect(); const k = h.el.offsetWidth / (r.width || 1);
+    const dx = (e.clientX - h.x0) * k;
+    if (!h.moved) { if (Math.abs(dx) < 5) return; h.moved = true; h.el.classList.add('hs-drag'); try { h.el.setPointerCapture(h.id); } catch (err) {} }
+    h.el.scrollLeft = h.left - dx;
+  }
+  hsUp() {
+    const h = this._hs; this._hs = null;
+    if (h && h.moved) { this._hsEnd = performance.now(); h.el.classList.remove('hs-drag'); }
+  }
+  hsTapOk() { return !(this._hsEnd && performance.now() - this._hsEnd < 260); }
+
+  /* Carousel: transform-only, rubber band past the ends, spring release that keeps flick speed */
+  cx() { return typeof this._cx === 'number' ? this._cx : 12; }
+  setX(x) { this._cx = x; if (this._track) this._track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  bounds() { const n = Math.max(1, this._n || 1); return { max: 12, min: 12 - (n - 1) * 310 }; }
+  rubber(over) { const dim = 390; return (1 - 1 / ((over * 0.55) / dim + 1)) * dim; }
+  springTo(target, v0) {
+    cancelAnimationFrame(this._raf);
+    const k = 240; const c = 2 * Math.sqrt(k) * 0.78;
+    let x = this.cx(); let v = v0 || 0; let last = performance.now();
+    const step = (now) => {
+      const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000)); last = now;
+      const a = -k * (x - target) - c * v;
+      v += a * dt; x += v * dt;
+      if (Math.abs(v) < 4 && Math.abs(x - target) < 0.4) { this.setX(target); return; }
+      this.setX(x);
+      this._raf = requestAnimationFrame(step);
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+  resetCar() { this.springTo(12, 0); if (this.s().carIndex !== 0) this.setState({ carIndex: 0 }); }
+  carDown(e) {
+    cancelAnimationFrame(this._raf);
+    this._drag = { x0: e.clientX, start: this.cx(), last: e.clientX, t: performance.now(), v: 0, moved: false, id: e.pointerId, el: e.currentTarget };
+  }
+  carMove(e) {
+    const d = this._drag; if (!d) return;
+    const dx = e.clientX - d.x0;
+    if (!d.moved) { if (Math.abs(dx) < 6) return; d.moved = true; try { d.el.setPointerCapture(d.id); } catch (err) {} }
+    const now = performance.now(); const dt = Math.max(1, now - d.t);
+    d.v = 0.75 * ((e.clientX - d.last) / dt) + 0.25 * d.v; d.last = e.clientX; d.t = now;
+    const b = this.bounds();
+    let x = d.start + dx;
+    if (x > b.max) x = b.max + this.rubber(x - b.max);
+    else if (x < b.min) x = b.min - this.rubber(b.min - x);
+    this.setX(x);
+  }
+  carUp() {
+    const d = this._drag; this._drag = null;
+    if (!d) return;
+    if (!d.moved) { if (this.cx() !== 12 - this.s().carIndex * 310) this.springTo(12 - this.s().carIndex * 310, 0); return; }
+    this._dragEnd = performance.now();
+    const v = d.v * 1000;
+    const n = Math.max(1, this._n || 1);
+    let i = Math.round((12 - (this.cx() + v * 0.18)) / 310);
+    const cur = this.s().carIndex;
+    i = Math.max(0, Math.min(n - 1, Math.max(cur - 1, Math.min(cur + 1, i))));
+    this.springTo(12 - i * 310, v);
+    this.setState({ carIndex: i });
+  }
+
+  /* Tooltips: only the first waits; the rest are instant while the pointer stays nearby */
+  tipEnter(n) {
+    clearTimeout(this._cool);
+    const warm = this.s().tipWarm;
+    this.setState({ tipId: n, tipSlow: !warm });
+    if (!warm) { clearTimeout(this._warmT); this._warmT = setTimeout(() => this.setState({ tipWarm: true }), 450); }
+  }
+  tipLeave() {
+    clearTimeout(this._warmT);
+    this.setState({ tipId: 0 });
+    clearTimeout(this._cool);
+    this._cool = setTimeout(() => this.setState({ tipWarm: false }), 700);
+  }
+
+  setForm(patch, clear) {
+    const s = this.s();
+    const errs = Object.assign({}, s.errs); (clear || []).forEach((k) => { delete errs[k]; });
+    this.setState({ form: Object.assign({}, s.form, patch), errs: errs });
+  }
+  pwRules(pw) {
+    return [
+      { label: 'At least 8 characters', ok: pw.length >= 8 },
+      { label: 'Includes a number', ok: /[0-9]/.test(pw) },
+      { label: 'Includes a symbol (! # $ …)', ok: /[^A-Za-z0-9]/.test(pw) }
+    ];
+  }
+
+  jobVals(q, s, detail) {
+    const QL = this.loc(q.locId, s);
+    const n = q.items.length; const d = q.items.filter((it) => it.done).length;
+    const urgent = q.status !== 'done' && q.items.some((it) => !it.done && (it.issue === 'Spill / Accident' || it.issue === 'Out of Order'));
+    const ST = { new: ['Waiting for crew', 'pill-alert'], enroute: ['On the way', 'pill-info'], working: ['In progress', 'pill-info'], done: ['Completed', 'pill-verified'] }[q.status];
+    const rank = { new: 0, enroute: 1, working: 2, done: 3 }[q.status];
+    const crew = s.portalView === 'crew';
+    const last = q.events[q.events.length - 1];
+    const stepDefs = [['Reported', q.reportedAt], ['Accepted', q.acceptedAt], ['In progress', q.startedAt], ['Completed', q.doneAt]];
+    const urg = ['Spill / Accident', 'Out of Order'];
+    return {
+      id: q.id, ref: q.ref, name: QL.name, short: QL.short,
+      countText: n + (n === 1 ? ' issue' : ' issues'), doneText: d + ' of ' + n + ' done', frac: n ? (d / n).toFixed(3) : '0',
+      lastText: last ? last.label + ' ' + this.clock(last.t) : '',
+      doneAt: q.doneAt ? this.clock(q.doneAt) : '',
+      prio: urgent ? 'Urgent' : 'Normal', prioPill: urgent ? 'pill-busy' : 'pill-community',
+      statusText: ST[0], statusPill: ST[1],
+      hasDir: !!QL.indoorDir, dir: QL.indoorDir,
+      viewLabel: crew ? 'Crew view' : 'Manager view',
+      showAccept: crew && q.status === 'new', showArrive: crew && q.status === 'enroute',
+      showCheckAll: crew && q.status === 'working' && d < n, showConfirm: crew && q.status === 'working' && n > 0 && d === n,
+      lockNote: q.status !== 'working' && q.status !== 'done',
+      lockText: !crew ? 'The crew checks items off on site. This updates live.' : (q.status === 'new' ? 'Accept the job, then tap "I\'m here" to start checking items off.' : 'Tap "I\'m here" when you arrive to start checking items off.'),
+      steps: stepDefs.map((sd, i) => ({ label: sd[0], time: sd[1] ? this.clock(sd[1]) : '', cls: i <= rank ? 'jstep-done' : (i === rank + 1 ? 'jstep-cur' : '') })),
+      events: q.events.slice().reverse().map((e, i) => ({ label: e.label, detail: e.detail, time: this.clock(e.t), cls: i === 0 ? 'tl-now' : '' })),
+      items: q.items.slice().sort((x, y) => (urg.indexOf(x.issue) < 0) - (urg.indexOf(y.issue) < 0)).map((it) => ({
+        issue: it.issue + (it.spot ? ' · ' + it.spot : ''), when: it.when, source: it.source, multi: it.n > 1, nText: 'Reported ' + it.n + '×',
+        cls: (it.done ? 'jobitem-done' : '') + (q.status === 'working' && crew ? '' : ' jobitem-locked'), pressed: it.done ? 'true' : 'false',
+        toggle: () => { if (q.status === 'done') return; if (!crew) { this.showToast('Read-only here. The crew checks items off.'); return; } this.jobAct(q.id, 'check', it.k); }
+      })),
+      open: () => this.setState({ jobOpen: q.id }),
+      accept: () => this.jobAct(q.id, 'accept'), arrive: () => this.jobAct(q.id, 'arrive'), checkAll: () => this.jobAct(q.id, 'all'), confirm: () => this.jobAct(q.id, 'confirm')
+    };
+  }
+
+  renderVals() {
+    const pSel = this.s().pingSel || [];
+    const jobV = (() => { const st = this.s(); if (!st.jobOpen || st.tab !== 'portal') return null; const j = st.queue.find((q) => q.id === st.jobOpen) || st.resolved.find((q) => q.id === st.jobOpen); return j ? this.jobVals(j, st, true) : null; })();
+    const s = this.s();
+    const night = this.isNight();
+    const brand = this.props.brand ?? 'LooKey';
+    const tagline = this.props.tagline ?? 'Clean restrooms, verified in real time.';
+    const all = this.base().map((b) => this.loc(b.id, s));
+    const f = s.filter;
+    const pass = (l) => f === 'all' || (f === 'verified' && l.status === 'verified') || (f === 'indoor' && l.indoor) || (f === 'nopurchase' && l.noPurchase) || (f === 'code' && !!l.code) || (f === 'route' && l.route) || (f === 'quiet' && this.busyOf(l).quiet) || (f === 'open' && this.openState(l).open !== false);
+    const shown = all.filter(pass);
+    const word = { verified: 'Verified Clean', alert: 'Needs attention', community: 'Community rated' };
+
+    const pins = []; const labels = [];
+    shown.forEach((l) => {
+      const pt = s.zoom === 'venue' ? l.venue : (s.zoom === 'corridor' ? l.corr : null);
+      if (!pt) return;
+      if (s.zoom === 'venue' && l.level && l.level !== s.level) return;
+      pins.push({ x: pt[0], y: pt[1], status: l.status, score: l.score.toFixed(1), isAlert: l.status === 'alert', selCls: s.selected === l.id ? 'pin-sel' : '', aria: l.name + ', ' + l.score.toFixed(1) + ' of 10, ' + word[l.status], open: () => this.open(l.id) });
+      if (s.zoom === 'venue' || s.flashId === l.id) labels.push({ left: Math.max(8, Math.min(232, pt[0] - 75)), top: pt[1] + 10, name: l.short, line: l.line, lineCls: 't-' + l.status });
+    });
+    const clusterLocs = shown.filter((l) => !!l.venue);
+
+    const sorted = shown.filter((l) => (s.zoom === 'venue' ? !!l.venue : !!(l.corr || l.venue))).sort((a, b) => a.order - b.order);
+    this._n = sorted.length;
+    const cards = sorted.map((l, i) => { const b = this.busyOf(l); return { status: l.status, score: l.score.toFixed(1), name: l.name, line: l.line, kicker: (i === 0 ? 'Closest · ' : '') + l.eta, busy: b.label, busyCls: b.cls, open: () => this.open(l.id) }; });
+    if (!this._trackRef) this._trackRef = (el) => { this._track = el; if (el) el.style.transform = 'translate3d(' + this.cx() + 'px,0,0)'; };
+
+    const chipDefs = [
+      { id: 'all', label: 'All' }, { id: 'verified', label: 'Verified Clean' }, { id: 'indoor', label: 'Indoor / Mall' },
+      { id: 'open', label: 'Open now' }, { id: 'quiet', label: 'Not busy now' }, { id: 'nopurchase', label: 'No Purchase' }, { id: 'code', label: 'Door Code' }, { id: 'route', label: 'I-80 Route Mode' }
+    ];
+    const chips = chipDefs.map((c) => ({
+      label: c.label, cls: (f === c.id ? 'chip-on' : '') + (c.id === 'route' ? ' chip-route' : ''), pressed: f === c.id ? 'true' : 'false',
+      pick: () => {
+        if (!this.hsTapOk()) return;
+        const cur = this.s();
+        const next = cur.filter === c.id && c.id !== 'all' ? 'all' : c.id;
+        let z = cur.zoom;
+        if (z === 'us') z = 'corridor';
+        if ((next === 'route' || next === 'code') && z === 'venue') z = 'corridor';
+        this.setZoom(z, { filter: next });
+      }
+    }));
+    const routeVerified = all.filter((l) => l.route && l.status === 'verified').length;
+
+    const L = this.loc(s.selected || 'place-1', s);
+    const yn = (v) => (v ? 'Yes' : 'Not available');
+    const dot = { good: 'var(--em)', bad: 'var(--am)', mid: 'var(--community)' };
+    let checks;
+    if (L.status === 'verified') checks = [{ what: 'Spotless · Well Stocked', meta: '6m ago · Stall 3', dot: dot.good }, { what: 'Okay', meta: '48m ago · Stall 1', dot: dot.mid }, { what: 'Spotless', meta: '1h 30m ago · Stall 2', dot: dot.good }];
+    else if (L.status === 'alert') checks = [{ what: 'Out of paper towels', meta: '3m ago · Community report', dot: dot.bad }, { what: 'Dirty', meta: '19m ago · Stall 4', dot: dot.bad }, { what: 'Okay', meta: '1h 5m ago · Stall 2', dot: dot.mid }];
+    else checks = [{ what: 'Door code worked', meta: '12m ago', dot: dot.good }, { what: 'Okay · Fresh Smell', meta: '34m ago', dot: dot.mid }, { what: 'Okay', meta: '2h ago', dot: dot.mid }];
+    if (L.pingedIssue) checks = [{ what: 'Cleaning alert: ' + L.pingedIssue.replace(/, /g, ' + '), meta: 'Just now · ' + (L.pingedSpot || 'Stall') + ' QR', dot: dot.bad }].concat(checks).slice(0, 4);
+    if (L.justCleaned) checks = [{ what: 'Cleaned by staff', meta: '1m ago · Janitor portal', dot: dot.good }].concat(checks).slice(0, 4);
+    const qr = (s.quick || {})[L.id];
+    const QLAB = { spotless: 'Spotless', okay: 'Okay', dirty: 'Dirty' };
+    const QDOT = (r) => (r === 'spotless' ? dot.good : (r === 'dirty' ? dot.bad : dot.mid));
+    const qrR = (s.qrRated || {})[L.id];
+    if (qrR) checks = [{ what: QLAB[qrR.rating] + (qrR.tags.length ? ' · ' + qrR.tags.join(', ') : ''), meta: 'Just now · ' + qrR.spot + ' QR', dot: QDOT(qrR.rating), src: 'qr' }].concat(checks).slice(0, 4);
+    if (qr) checks = [{ what: 'Quick rate: ' + QLAB[qr], meta: 'Just now', dot: QDOT(qr), src: 'near' }].concat(checks).slice(0, 4);
+    checks = checks.map((c) => Object.assign({}, c, { onSite: c.src === 'qr' || (!c.src && /(Stall|Urinal|Sinks|Entrance)/.test(c.meta) && !/Janitor|Community/.test(c.meta)), nearby: c.src === 'near' }));
+    const near = !!L.venue;
+    const quickSet = (r) => () => {
+      const cur = this.s();
+      this.setState({ quick: Object.assign({}, cur.quick || {}, { [L.id]: r }) });
+      this.emit({ type: 'log', text: 'Quick rate: ' + QLAB[r] + ' → ' + L.short + ' (nearby, half weight)' });
+      this.showToast('Thanks! Quick rating added.');
+    };
+    const selBusy = this.busyOf(L);
+    const selOpen = this.openState(L);
+    const sel = {
+      canQuick: near, qBadge: near ? "You're here" : 'Too far away', qPill: near ? 'pill-verified' : 'pill-community',
+      qNote: near ? (qr ? 'Thanks! Quick ratings count half as much as a QR scan. QR check-ins get a Verified on site badge.' : 'One tap, no scan needed. Counts half as much as a QR scan. QR check-ins get a Verified on site badge.') : 'Quick rate unlocks when you are at this restroom, so ratings stay honest. Scan a stall QR there for a verified rating.',
+      qSpot: qr === 'spotless' ? 'rate-spot' : '', qOk: qr === 'okay' ? 'rate-ok' : '', qDirty: qr === 'dirty' ? 'rate-dirty' : '',
+      qSpotP: qr === 'spotless' ? 'true' : 'false', qOkP: qr === 'okay' ? 'true' : 'false', qDirtyP: qr === 'dirty' ? 'true' : 'false',
+      quickSpotless: quickSet('spotless'), quickOkay: quickSet('okay'), quickDirty: quickSet('dirty'),
+      name: L.name, area: L.area, score: L.score.toFixed(1), status: L.status,
+      seal: L.status === 'verified' ? 'Verified Clean' : (L.status === 'alert' ? 'Needs Attention' : 'Community Rated'),
+      isVerified: L.status === 'verified', line: L.line, cleaned: L.cleaned, eta: L.eta,
+      hasCode: !!L.code, noCode: !L.code, code: '#' + L.code, codeNote: L.codeNote,
+      a1: L.am[0] ? 'amen-on' : 'amen-off', a1t: yn(L.am[0]), a2: L.am[1] ? 'amen-on' : 'amen-off', a2t: yn(L.am[1]),
+      a3: L.am[2] ? 'amen-on' : 'amen-off', a3t: yn(L.am[2]), a4: L.am[3] ? 'amen-on' : 'amen-off', a4t: yn(L.am[3]),
+      checks: checks, checkCount: checks.length + ' recent',
+      address: L.address,
+      openLabel: selOpen.label, openNext: selOpen.next, openCls: selOpen.cls, week: this.weekOf(L),
+      hasHoursNote: !!L.hoursNote, hoursNote: L.hoursNote,
+      hasIndoor: !!L.indoorDir, indoorDir: L.indoorDir,
+      appleDir: 'https://maps.apple.com/?daddr=' + encodeURIComponent('Iowa') + '&dirflg=' + (/walk/.test(L.eta) ? 'w' : 'd'),
+      googleDir: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Iowa') + '&travelmode=' + (/walk/.test(L.eta) ? 'walking' : 'driving'),
+      appleUrl: 'https://maps.apple.com/?q=' + encodeURIComponent('Iowa'),
+      googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Iowa'),
+      busy: selBusy.label, busyPill: selBusy.pill, bars: selBusy.bars, peak: selBusy.peak, busyAria: selBusy.aria
+    };
+    const tipCls = (n) => (s.tipId === n ? 'tip-on' : '') + (s.tipSlow ? ' tip-slow' : '');
+
+    const scanL = this.loc(s.scanId, s);
+    const ratingWords = { spotless: 'Spotless', okay: 'Okay', dirty: 'Dirty' };
+    const tagItems = ['Well Stocked', 'Fresh Smell', 'Broken Lock'].map((t) => {
+      const on = s.tags.indexOf(t) >= 0;
+      return { label: t, cls: on ? 'tag-on' : '', pressed: on ? 'true' : 'false', toggle: () => { const cur = this.s().tags; this.setState({ tags: cur.indexOf(t) >= 0 ? cur.filter((x) => x !== t) : cur.concat([t]) }); } };
+    });
+    const rate = (r) => () => this.setState({ rating: r, ratingSent: false });
+    const partnerIds = ['jc-food', 'jc-l2', 'place-1', 'place-2', 'place-3', 'place-4', 'place-5', 'place-6', 'place-7'];
+    const partners = all.filter((l) => partnerIds.indexOf(l.id) >= 0);
+    const avg = partners.reduce((a, l) => a + l.score, 0) / partners.length;
+
+    /* Account */
+    const fm = s.form;
+    const shake = s.shakeN % 2 ? 'shake-a' : 'shake-b';
+    const rules = this.pwRules(fm.pw);
+    const met = rules.filter((r) => r.ok).length;
+    const strength = fm.pw ? Math.max(1, Math.min(4, met + (fm.pw.length >= 12 && met === 3 ? 1 : 0))) : 0;
+    const strengthWords = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    const sbar = (i) => (strength >= i ? 'sbar-' + strength : '');
+    const roleNames = ['Road-tripping', 'Parent with kids', 'Need accessible stalls', 'Business partner'];
+    const acct = s.account || { name: '', email: '', roles: [], notify: true };
+    const initials = (acct.name || '?').split(' ').filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+    const demoPw = s.account ? 'the password you created' : 'LooKey1!';
+
+    const cats = this.catDefs();
+    const catLabel = {}; cats.forEach((c) => { catLabel[c.id] = c.label; });
+    const words = s.q.toLowerCase().split(/[^a-z0-9&']+/).filter(Boolean);
+    const results = all.filter((l) => {
+      if (s.cat && l.cats.indexOf(s.cat) < 0) return false;
+      if (!words.length) return true;
+      const hay = (l.name + ' ' + l.area + ' ' + l.cats.map((c) => { const d = cats.find((x) => x.id === c); return d ? d.label + ' ' + d.words : c; }).join(' ')).toLowerCase();
+      return words.every((w) => hay.indexOf(w) >= 0);
+    }).sort((a, b) => a.order - b.order).map((l) => {
+      const b = this.busyOf(l);
+      return { name: l.name, status: l.status, score: l.score.toFixed(1), sub: catLabel[l.cats[0]] + ' · ' + l.eta, busy: b.label, busyCls: b.cls, open: () => this.open(l.id) };
+    });
+    const catItems = cats.map((c) => ({
+      label: c.label, count: all.filter((l) => l.cats.indexOf(c.id) >= 0).length,
+      cls: s.cat === c.id ? 'tag-on' : '', pressed: s.cat === c.id ? 'true' : 'false',
+      pick: () => { if (this.hsTapOk()) this.setState({ cat: this.s().cat === c.id ? '' : c.id }); }
+    }));
+    const active = !!(s.cat || words.length);
+
+    const tab = s.tab;
+    return {
+      searchOpen: tab === 'map' && s.searchOpen, q: s.q,
+      openSearch: () => this.setState({ searchOpen: true, selected: null }),
+      closeSearch: () => this.setState({ searchOpen: false }),
+      onQ: (e) => this.setState({ q: e.target.value }),
+      catItems: catItems, catsWrap: !active, catsRow: active,
+      results: results, noResults: results.length === 0,
+      resultsTitle: s.cat ? catLabel[s.cat] + ' · ' + results.length + ' nearby' : (words.length ? results.length + ' results' : 'All nearby · ' + results.length),
+      brand: brand, tagline: tagline,
+      theme: night ? 'night' : 'day', switchCls: s.switching ? 'no-trans' : '',
+      nightAria: night ? 'true' : 'false', swCls: night ? 'sw-on' : '', themeLabel: night ? 'Switch to day mode' : 'Switch to Night Driving mode',
+      moonCls: night ? 'swap-off' : '', sunCls: night ? '' : 'swap-off',
+      toggleNight: () => this.toggleNight(),
+
+      isMap: tab === 'map', isScan: tab === 'scan', isPortal: tab === 'portal', isAccount: tab === 'account',
+      navMap: tab === 'map' ? 'nav-on' : '', navScan: tab === 'scan' ? 'nav-on' : '', navPortal: tab === 'portal' ? 'nav-on' : '', navAcct: tab === 'account' ? 'nav-on' : '',
+      navMapCur: tab === 'map' ? 'page' : 'false', navScanCur: tab === 'scan' ? 'page' : 'false', navPortalCur: tab === 'portal' ? 'page' : 'false', navAcctCur: tab === 'account' ? 'page' : 'false',
+      goMap: () => this.setState({ tab: 'map', selected: null }),
+      goScan: () => this.startScan(this.s().scanId),
+      goPortal: () => this.setState({ tab: 'portal', selected: null }),
+      goAccount: () => this.setState({ tab: 'account', selected: null }),
+
+      chips: chips, pins: pins, labels: labels, cards: cards, trackRef: this._trackRef,
+      carDown: (e) => { e.stopPropagation(); this.carDown(e); }, carMove: (e) => { e.stopPropagation(); this.carMove(e); }, carUp: (e) => { e.stopPropagation(); this.carUp(e); },
+      hsRef: this._hsRef || (this._hsRef = (el) => {
+        if (!el || el._dcWheel) return;
+        el._dcWheel = true;
+        el.addEventListener('wheel', (ev) => {
+          if (Math.abs(ev.deltaY) <= Math.abs(ev.deltaX)) return;
+          const max = el.scrollWidth - el.clientWidth; if (max <= 0) return;
+          ev.preventDefault(); el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + ev.deltaY));
+        }, { passive: false });
+      }),
+      hsDown: (e) => this.hsDown(e), hsMove: (e) => this.hsMove(e), hsUp: (e) => this.hsUp(e),
+      mapRef: this._mapRef || (this._mapRef = (el) => {
+        if (this._vpEl && this._wheelFn) this._vpEl.removeEventListener('wheel', this._wheelFn);
+        this._vpEl = el;
+        if (!el) return;
+        if (!this._wheelFn) this._wheelFn = (ev) => { ev.preventDefault(); const pt = this.local(ev); this.zoomAt(Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.012 : 0.0025)), pt.x, pt.y, false); };
+        el.addEventListener('wheel', this._wheelFn, { passive: false });
+      }),
+      zoomRef: this._zoomRef || (this._zoomRef = (el) => { this._zel = el; if (el) this.applyView(false); }),
+      mapDown: (e) => this.mapDown(e), mapMove: (e) => this.mapMove(e), mapUp: (e) => this.mapUp(e),
+      mapDbl: (e) => { const pt = this.local(e); this.zoomAt(1.8, pt.x, pt.y, true); },
+      zoomIn: () => this.zoomAt(1.6, 195, 278, true),
+      zoomOut: () => this.zoomAt(1 / 1.6, 195, 278, true),
+      recenter: () => {
+        const cur = this.s();
+        const lvl = cur.zoom === 'us' ? 'corridor' : cur.zoom;
+        if (cur.zoom === 'us') this.setZoom('corridor');
+        const pt = lvl === 'venue' ? [176, 298] : [334, 392];
+        const z = lvl === 'venue' ? 1.6 : 2.2;
+        this._views = Object.assign({}, this._views);
+        const v = { z: z, tx: 195 - pt[0] * z, ty: 278 - pt[1] * z };
+        this.clampView(v); this._views[lvl] = v;
+        if (cur.zoom !== 'us') this.applyView(true);
+        this.setState(Object.assign({ mePulse: true }, lvl === 'venue' ? { level: 1 } : {}));
+        clearTimeout(this._mt); this._mt = setTimeout(() => this.setState({ mePulse: false }), 3800);
+        this.showToast('You are here · Maple Ridge Mall (demo)');
+      },
+      clusterTap: () => { if (this._panEnd && performance.now() - this._panEnd < 260) return; const cur = this.s(); this.setZoom('venue', { filter: (cur.filter === 'route' || cur.filter === 'code') ? 'all' : cur.filter }); },
+      zctlTop: f === 'route' && s.zoom !== 'us' ? 112 : 66,
+      zoomAnim: s.zoomAnim,
+      zVenue: s.zoom === 'venue', zCorr: s.zoom === 'corridor', zUS: s.zoom === 'us',
+      zVenueCls: s.zoom === 'venue' ? 'zseg-on' : '', zCorrCls: s.zoom === 'corridor' ? 'zseg-on' : '', zUSCls: s.zoom === 'us' ? 'zseg-on' : '',
+      zoomVenue: () => { const cur = this.s(); this.setZoom('venue', { filter: (cur.filter === 'route' || cur.filter === 'code') ? 'all' : cur.filter }); },
+      zoomCorr: () => this.setZoom('corridor'),
+      zoomUS: () => this.setZoom('us'),
+      showCluster: s.zoom === 'corridor' && clusterLocs.length > 0, clusterCount: clusterLocs.length,
+      clusterAlert: clusterLocs.some((l) => l.status === 'alert'),
+      clusterAria: 'Maple Ridge Mall, ' + clusterLocs.length + ' restrooms. Zoom in.',
+      routeOn: f === 'route', showRouteBanner: f === 'route' && s.zoom !== 'us', showLegend: f !== 'route' && s.zoom !== 'us',
+      routeText: 'I-80 Route Mode · ' + routeVerified + ' Verified Clean stops near exits',
+      showCar: s.zoom !== 'us' && cards.length > 0,
+
+      hasSel: tab === 'map' && !!s.selected, sel: sel,
+      closeSel: () => this.setState({ selected: null, tipId: 0 }),
+      codeHidden: !s.revealed, codeShown: s.revealed, reveal: () => this.setState({ revealed: true }),
+      copyLabel: s.copied ? 'Copied' : 'Copy', copyIconCls: s.copied ? 'swap-off' : '', copiedIconCls: s.copied ? '' : 'swap-off',
+      copyCode: () => {
+        this.copyText('#' + L.code, 'Door code copied');
+        this.setState({ copied: true });
+        clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: false }), 1800);
+      },
+      t1: tipCls(1), t2: tipCls(2), t3: tipCls(3), t4: tipCls(4),
+      tip1: () => this.tipEnter(1), tip2: () => this.tipEnter(2), tip3: () => this.tipEnter(3), tip4: () => this.tipEnter(4), tipOff: () => this.tipLeave(),
+      accAria: s.accOpen ? 'true' : 'false', accCls: s.accOpen ? 'acc-open' : '', accChev: s.accOpen ? 'acc-chev-open' : '',
+      toggleAcc: () => this.setState({ accOpen: !this.s().accOpen }),
+      navigate: () => this.setState({ navOpen: true }),
+      navCancel: () => this.setState({ navOpen: false }),
+      navOpen: !!s.navOpen, navClosed: !s.navOpen,
+      hoursAria: s.hoursOpen ? 'true' : 'false', hoursCls: s.hoursOpen ? 'acc-open' : '', hoursChev: s.hoursOpen ? 'acc-chev-open' : '',
+      toggleHours: () => this.setState({ hoursOpen: !this.s().hoursOpen }),
+      level: s.level, isL1: s.level === 1, isL2: s.level === 2,
+      lvl1Cls: s.level === 1 ? 'lvl-on' : '', lvl2Cls: s.level === 2 ? 'lvl-on' : '',
+      lvl1P: s.level === 1 ? 'true' : 'false', lvl2P: s.level === 2 ? 'true' : 'false',
+      lvl1: () => this.setState({ level: 1, selected: null }), lvl2: () => this.setState({ level: 2, selected: null }),
+      meCls: s.mePulse ? 'me-pulse' : '',
+      simulateScan: () => this.startScan(L.id),
+
+      scan: { name: scanL.name, area: scanL.area, short: scanL.short }, scanId: s.scanId, scanSlug: s.scanId + '-' + (this.spots().find((x) => x[0] === s.scanSpot) || this.spots()[0])[1],
+      scanSpot: s.scanSpot, spotUpper: String(s.scanSpot).toUpperCase(), spotWhere: (this.spots().find((x) => x[0] === s.scanSpot) || this.spots()[0])[2],
+      spotOpts: this.spots().map((sp) => ({ label: sp[0], cls: sp[0] === s.scanSpot ? 'tag-on' : '', pressed: sp[0] === s.scanSpot ? 'true' : 'false', pick: () => this.setState({ scanSpot: sp[0] }) })),
+      scanOptions: this.base().map((b) => ({ id: b.id, name: b.name })),
+      onScanChange: (e) => this.startScan(e.target.value),
+      rateSpot: s.rating === 'spotless' ? 'rate-spot' : '', rateOk: s.rating === 'okay' ? 'rate-ok' : '', rateDirty: s.rating === 'dirty' ? 'rate-dirty' : '',
+      rateSpotP: s.rating === 'spotless' ? 'true' : 'false', rateOkP: s.rating === 'okay' ? 'true' : 'false', rateDirtyP: s.rating === 'dirty' ? 'true' : 'false',
+      rateSpotless: rate('spotless'), rateOkay: rate('okay'), rateDirtyFn: rate('dirty'),
+      tagItems: tagItems, noRating: !s.rating, notRated: !s.ratingSent, ratingSent: s.ratingSent, ratingLabel: ratingWords[s.rating] || '',
+      submitRating: () => {
+        const cur = this.s(); if (!cur.rating) return;
+        const extra = cur.tags.length ? ' (' + cur.tags.join(', ') + ')' : '';
+        this.setState({ ratingSent: true, checkins: cur.checkins + 1, qrRated: Object.assign({}, cur.qrRated || {}, { [cur.scanId]: { rating: cur.rating, tags: cur.tags.slice(), spot: cur.scanSpot } }) });
+        this.emit({ type: 'log', text: 'Rated ' + ratingWords[cur.rating] + extra + ' → ' + this.loc(cur.scanId, cur).short });
+      },
+      pSpillCls: pSel.indexOf('Spill / Accident') >= 0 ? 'ping-on' : '', pSpillP: pSel.indexOf('Spill / Accident') >= 0 ? 'true' : 'false', pSpillTog: () => this.togglePing('Spill / Accident'),
+      pTPCls: pSel.indexOf('Out of Toilet Paper') >= 0 ? 'ping-on' : '', pTPP: pSel.indexOf('Out of Toilet Paper') >= 0 ? 'true' : 'false', pTPTog: () => this.togglePing('Out of Toilet Paper'),
+      pTowelCls: pSel.indexOf('No Paper Towels') >= 0 ? 'ping-on' : '', pTowelP: pSel.indexOf('No Paper Towels') >= 0 ? 'true' : 'false', pTowelTog: () => this.togglePing('No Paper Towels'),
+      pSoapCls: pSel.indexOf('No Hand Soap') >= 0 ? 'ping-on' : '', pSoapP: pSel.indexOf('No Hand Soap') >= 0 ? 'true' : 'false', pSoapTog: () => this.togglePing('No Hand Soap'),
+      pDirtyCls: pSel.indexOf('Needs Cleaning') >= 0 ? 'ping-on' : '', pDirtyP: pSel.indexOf('Needs Cleaning') >= 0 ? 'true' : 'false', pDirtyTog: () => this.togglePing('Needs Cleaning'),
+      pOOOCls: pSel.indexOf('Out of Order') >= 0 ? 'ping-on' : '', pOOOP: pSel.indexOf('Out of Order') >= 0 ? 'true' : 'false', pOOOTog: () => this.togglePing('Out of Order'),
+      pingNone: pSel.length === 0, sendPing: () => this.sendPing(),
+      pingSendLabel: pSel.length ? 'Send ' + pSel.length + (pSel.length === 1 ? ' problem' : ' problems') + ' to the crew' : 'Pick one or more problems',
+      pingedText: (s.pinged || []).join(' + '), pingedNote: s.pingMerged ? 'Added to the open job here, so one cleaner handles it all.' : 'Sent to the on-duty crew as one job.',
+      showPingBanner: tab === 'scan' && s.scanPhase === 'form' && !!(s.pinged && s.pinged.length),
+      viewOnMap: () => {
+        const cur = this.s(); const SL = this.loc(cur.scanId, cur);
+        this.setState({ tab: 'map', zoom: SL.venue ? 'venue' : 'corridor', zoomAnim: '', filter: 'all', selected: null, flashId: SL.id });
+      },
+
+      planLocal: s.plan === 'local' ? 'plan-on' : '', planMall: s.plan === 'mall' ? 'plan-on' : '',
+      planLocalP: s.plan === 'local' ? 'true' : 'false', planMallP: s.plan === 'mall' ? 'true' : 'false',
+      pickLocal: () => this.setState({ plan: 'local' }), pickMall: () => this.setState({ plan: 'mall' }),
+      avgScore: avg.toFixed(1), partnerCount: partners.length, alertCount: s.queue.length, alertCls: s.queue.length ? 't-alert' : 't-verified',
+      queueItems: s.queue.map((q) => this.jobVals(q, s)),
+      resolvedItems: s.resolved.map((q) => this.jobVals(q, s)),
+      job: jobV, hasJob: !!jobV, noJob: !jobV, closeJob: () => this.setState({ jobOpen: null }),
+      isMgr: !jobV && s.portalView !== 'crew', isCrew: !jobV && s.portalView === 'crew',
+      pvMgr: s.portalView !== 'crew' ? 'seg-on' : '', pvCrew: s.portalView === 'crew' ? 'seg-on' : '',
+      pvMgrP: s.portalView !== 'crew' ? 'true' : 'false', pvCrewP: s.portalView === 'crew' ? 'true' : 'false',
+      viewMgr: () => this.setState({ portalView: 'manager' }), viewCrew: () => this.setState({ portalView: 'crew' }),
+      portalKicker: s.portalView === 'crew' ? 'Crew · cleaning staff view' : 'Partner Portal · manager view',
+      hasOpenJobs: s.queue.length > 0,
+      issueCountText: (() => { const c = s.queue.reduce((a, q) => a + q.items.filter((it) => !it.done).length, 0); return c + (c === 1 ? ' issue' : ' issues'); })(),
+      enrouteText: s.queue.filter((q) => q.status === 'enroute' || q.status === 'working').length + ' crew active',
+      crewSummary: s.queue.length + ' open · ' + s.queue.filter((q) => q.status === 'working').length + ' in progress',
+      queueEmpty: s.queue.length === 0, hasResolved: s.resolved.length > 0,
+
+      isSignup: s.auth === 'signup', isSignin: s.auth === 'signin', isDone: s.auth === 'done',
+      signStep: s.signStep, stepName: ['Account', 'Password', 'Personalize'][s.signStep - 1],
+      canBack: s.signStep > 1, st1: s.signStep === 1, st2: s.signStep === 2, st3: s.signStep === 3,
+      slideCls: s.dir === 'back' ? 'slide-back' : 'slide-fwd',
+      prog1: 'prog-on', prog2: s.signStep >= 2 ? 'prog-on' : '', prog3: s.signStep >= 3 ? 'prog-on' : '',
+      stepBack: () => { const cur = this.s(); this.setState({ signStep: Math.max(1, cur.signStep - 1), dir: 'back', errs: {} }); },
+      fName: fm.name, fEmail: fm.email, fPw: fm.pw, fPw2: fm.pw2,
+      onName: (e) => this.setForm({ name: e.target.value }, ['name']),
+      onEmail: (e) => this.setForm({ email: e.target.value }, ['email']),
+      onPw: (e) => this.setForm({ pw: e.target.value }, ['pw']),
+      onPw2: (e) => this.setForm({ pw2: e.target.value }, ['pw2']),
+      hasNameErr: !!s.errs.name, errName: s.errs.name || '', nameErrCls: s.errs.name ? 'field-err' : '', nameShake: s.errs.name ? shake : '',
+      hasEmailErr: !!s.errs.email, errEmail: s.errs.email || '', emailErrCls: s.errs.email ? 'field-err' : '', emailShake: s.errs.email ? shake : '',
+      hasPwErr: !!s.errs.pw, errPw: s.errs.pw || '', pwErrCls: s.errs.pw ? 'field-err' : '', pwShake: s.errs.pw ? shake : '',
+      hasPw2Err: !!s.errs.pw2, errPw2: s.errs.pw2 || '', pw2ErrCls: s.errs.pw2 ? 'field-err' : '', pw2Shake: s.errs.pw2 ? shake : '',
+      next1: () => {
+        const cur = this.s(); const errs = {};
+        if (!cur.form.name.trim()) errs.name = 'Enter your name.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cur.form.email.trim())) errs.email = 'Enter a valid email address.';
+        if (Object.keys(errs).length) this.setState({ errs: errs, shakeN: cur.shakeN + 1 });
+        else this.setState({ signStep: 2, dir: 'fwd', errs: {} });
+      },
+      next2: () => {
+        const cur = this.s(); const errs = {};
+        if (this.pwRules(cur.form.pw).some((r) => !r.ok)) errs.pw = 'Use 8+ characters with a number and a symbol.';
+        if (!cur.form.pw2 || cur.form.pw2 !== cur.form.pw) errs.pw2 = 'Passwords don’t match.';
+        if (Object.keys(errs).length) this.setState({ errs: errs, shakeN: cur.shakeN + 1 });
+        else this.setState({ signStep: 3, dir: 'fwd', errs: {} });
+      },
+      pwType: s.showPw ? 'text' : 'password', eyeLabel: s.showPw ? 'Hide password' : 'Show password',
+      eyeCls: s.showPw ? 'swap-off' : '', eyeOffCls: s.showPw ? '' : 'swap-off',
+      toggleEye: () => this.setState({ showPw: !this.s().showPw }),
+      rules: rules.map((r) => ({ label: r.label, tone: r.ok ? 't-verified' : 't-community', onCls: r.ok ? '' : 'swap-off', offCls: r.ok ? 'swap-off' : '' })),
+      sb1: sbar(1), sb2: sbar(2), sb3: sbar(3), sb4: sbar(4), strengthLabel: strengthWords[strength],
+      roleItems: roleNames.map((r) => {
+        const on = fm.roles.indexOf(r) >= 0;
+        return { label: r, cls: on ? 'tag-on' : '', pressed: on ? 'true' : 'false', toggle: () => { const cur = this.s().form; this.setForm({ roles: cur.roles.indexOf(r) >= 0 ? cur.roles.filter((x) => x !== r) : cur.roles.concat([r]) }); } };
+      }),
+      notifyAria: fm.notify ? 'true' : 'false', notifySw: fm.notify ? 'sw-on' : '',
+      toggleNotify: () => this.setForm({ notify: !this.s().form.notify }),
+      createAccount: () => {
+        const cur = this.s(); const fmc = cur.form;
+        const first = fmc.name.trim().split(' ')[0] || 'there';
+        this.setState({ auth: 'done', account: { name: fmc.name.trim(), email: fmc.email.trim(), pw: fmc.pw, roles: fmc.roles, notify: fmc.notify }, showPw: false, tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'all', selected: null });
+        this.emit({ type: 'log', text: 'Account created for ' + fmc.name.trim() + '. Sent to the map.' });
+        this.showToast('Welcome, ' + first + '! Clean restrooms near you.');
+      },
+      goSignin: () => { const cur = this.s(); this.setState({ auth: 'signin', siEmail: cur.account ? cur.account.email : cur.form.email, siPw: '', siErr: false, showPw: false }); },
+      goSignup: () => this.setState({ auth: 'signup', signStep: 1, dir: 'fwd', errs: {}, showPw: false }),
+      continueGuest: () => {
+        this.setState({ tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'all', selected: null, guest: true, siErr: false, errs: {} });
+        this.emit({ type: 'log', text: 'Continued as a guest. Sent to the map.' });
+        this.showToast('Browsing as a guest. Sign up anytime in Account.');
+      },
+      siEmail: s.siEmail, siPw: s.siPw, siErr: s.siErr, siInvalid: s.siErr ? 'true' : 'false',
+      siErrCls: s.siErr ? 'field-err' : '', siShake: s.siErr ? shake : '',
+      siHint: 'Demo: any email works. Password is ' + demoPw + '. Try a wrong one to see the error.',
+      onSiEmail: (e) => this.setState({ siEmail: e.target.value }),
+      onSiPw: (e) => this.setState({ siPw: e.target.value, siErr: false }),
+      signIn: () => {
+        const cur = this.s();
+        const expected = cur.account ? cur.account.pw : 'LooKey1!';
+        if (cur.siPw !== expected) { this.setState({ siErr: true, shakeN: cur.shakeN + 1 }); this.emit({ type: 'log', text: 'Sign-in failed: wrong password' }); return; }
+        const local = (cur.siEmail || 'guest').split('@')[0].replace(/[._-]+/g, ' ');
+        const nm = cur.account ? cur.account.name : local.replace(/\b\w/g, (m) => m.toUpperCase());
+        this.setState({ auth: 'done', siErr: false, siPw: '', account: Object.assign({ roles: [], notify: true }, cur.account || {}, { name: nm, email: cur.siEmail, pw: expected }), tab: 'map', zoom: 'corridor', zoomAnim: '', filter: 'all', selected: null });
+        this.showToast('Welcome back, ' + (nm.split(' ')[0] || 'there') + '!');
+      },
+      signOut: () => { const cur = this.s(); this.setState({ auth: 'signin', siEmail: cur.account ? cur.account.email : '', siPw: '', siErr: false }); },
+      initials: initials, accName: acct.name, accEmail: acct.email, checkins: s.checkins,
+      resolvedCount: s.resolved.length, savedCount: 2,
+      prefsText: (acct.roles && acct.roles.length ? acct.roles.join(' · ') : 'No travel preferences yet') + (acct.notify ? ' · Verified Clean alerts on' : ''),
+
+      copyAddr: () => {
+        this.copyText(L.address, 'Address copied. Paste it into any maps app.');
+        this.setState({ addrCopied: true });
+        clearTimeout(this._at); this._at = setTimeout(() => this.setState({ addrCopied: false }), 1800);
+      },
+      copyAddrAria: s.addrCopied ? 'Address copied' : 'Copy address',
+      addrCopyCls: s.addrCopied ? 'swap-off' : '', addrCheckCls: s.addrCopied ? '' : 'swap-off',
+      isScanCam: tab === 'scan' && (s.scanPhase === 'camera' || s.scanPhase === 'found'),
+      isScanForm: tab === 'scan' && s.scanPhase === 'form',
+      scanning: s.scanPhase === 'camera', isFound: s.scanPhase === 'found',
+      vfCls: s.scanPhase === 'found' ? 'vf-found' : '', flashCls: s.flash ? 'flash-on' : '',
+      flashAria: s.flash ? 'true' : 'false', zapCls: s.flash ? '' : 'swap-off', zapOffCls: s.flash ? 'swap-off' : '',
+      toggleFlash: () => this.setState({ flash: !this.s().flash }),
+      scanNow: () => this.foundScan(),
+
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LooKey prototype by David Chan</title>
+<meta name="description" content="Clickable prototype of LooKey, a restroom finder with live cleanliness scores. Demo data only.">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="lookey.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="dc-root {{theme}}" style="min-height: 100vh; box-sizing: border-box; padding: 10px 0 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--stage); font-family: Inter, system-ui, sans-serif; color: var(--ink)">
+<header style="width: 100%; max-width: 760px; box-sizing: border-box; padding: 0 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; font-size: 13px; line-height: 1.4">
+<a href="../" style="color: var(--ink); font-weight: 600; padding: 8px 0">Back to portfolio</a>
+<span style="display: flex; gap: 8px"><button class="btn btn-ghost" onClick="{{toggleNight}}" style="width: auto; height: 40px; font-size: 13px; padding: 0 12px">{{themeText}}</button><button class="btn btn-ghost" onClick="{{restart}}" style="width: auto; height: 40px; font-size: 13px; padding: 0 12px">Start over</button></span>
+<span style="width: 100%; color: var(--muted)">Clickable demo. Every place, score and door code is made up.</span>
+</header>
+<main style="zoom: {{zoom}}"><dc-import name="Phone" brand="LooKey" tagline="Clean restrooms, verified in real time." night="{{night}}" toggle-night="{{toggleNight}}" scene="{{scene}}" scene-key="{{sceneKey}}" hint-size="402px,856px"></dc-import></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":498,"height":1020}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const scenes = ['signup', 'profile', 'map', 'venue', 'search', 'route', 'detail', 'scan', 'scan-rated', 'portal', 'portal-crew'];
+    const asked = location.hash.slice(1);
+    this.state = { night: false, scene: scenes.includes(asked) ? asked : 'map', sceneKey: 0, zoom: this.fit() };
+    this.onResize = () => this.setState({ zoom: this.fit() });
+  }
+  fit() { return Math.max(0.6, Math.min(1, (window.innerWidth - 12) / 402, (window.innerHeight - 104) / 856)); }
+  componentDidMount() { window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const s = this.state;
+    return {
+      theme: s.night ? 'night' : 'day', night: s.night, zoom: s.zoom, scene: s.scene, sceneKey: s.sceneKey,
+      themeText: s.night ? 'Day mode' : 'Night mode',
+      toggleNight: () => this.setState({ night: !this.state.night }),
+      restart: () => this.setState({ scene: 'map', sceneKey: s.sceneKey + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>
